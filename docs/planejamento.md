@@ -6,6 +6,17 @@ A MercadoFacil é uma loja online que tem muitos dados sobre seus clientes, prod
 
 ## 2. Objetivos
 
+- Organizar os dados da Parte B em três camadas: raw, silver e gold, usando o AWS Glue para processar os dados na AWS.
+
+- Executar os 11 estágios da Parte A dentro do container Docker, usando a amostra de dados, sem internet e sem AWS, com todos os estágios finalizando com código de saída 0.
+
+- Criar um ranking com as 5 categorias de maior receita, gerando o arquivo top_categories.csv com a posição de cada categoria.
+
+- Analisar as avaliações dos clientes e gerar o arquivo sentiment.csv, classificando cada avaliação como pos, neg ou neu.
+
+- Executar a previsão de compras usando os dados features.parquet e gerar o arquivo ml_metrics.json com a acurácia calculada.
+
+- Executar o Glue Job localmente com um volume pequeno de dados e também na AWS, na região us-east-1, processando os dados em escala.
 ## 3. Dados e fontes
 
 ## 4. Ferramentas de Big Data
