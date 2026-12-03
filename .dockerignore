@@ -1,0 +1,36 @@
+# --- Controle de versão e CI ---
+.git
+.github
+
+# --- Configurações de editores ---
+.cursor
+.vscode
+.idea
+.kiro
+
+# --- Arquivos usados só para construir a imagem ---
+Dockerfile
+.dockerignore
+
+# --- Documentação (não é usada pelo programa) ---
+docs
+README.md
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+
+# --- Dados grandes: só a subpasta pesada, o código ao lado continua indo ---
+aws-lab/data/
+
+# --- Lixo do Python ---
+__pycache__
+*.pyc
+
+# --- Segredos: NUNCA dentro da imagem ---
+.env
+.aws
+
+# --- Estado do Terraform ---
+.terraform
+*.tfstate
+*.tfstate.*

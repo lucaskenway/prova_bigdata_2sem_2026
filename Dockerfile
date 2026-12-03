@@ -6,3 +6,4 @@ RUN apt-get update \
 ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt 
+COPY . /app/
