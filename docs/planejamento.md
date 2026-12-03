@@ -43,6 +43,28 @@ O projeto trabalha com dois volumes de dados:
 A amostra permite testar o funcionamento do projeto sem precisar processar uma grande quantidade de dados. Já a versão em escala permite verificar como as ferramentas de Big Data trabalham com volumes maiores.
 ## 4. Ferramentas de Big Data
 
+### Streaming (estágio stream)
+
+Para o estágio `stream`, vou utilizar o Spark Structured Streaming, que faz parte do PySpark. Ele consegue receber dados tanto do Kafka quanto de arquivos que chegam a uma pasta, permitindo processar os eventos aos poucos e atualizar os resultados. Não vou utilizar o Kafka porque ele exigiria um servidor separado rodando junto com o container, enquanto a correção executa apenas o `./run.sh` dentro da imagem.
+
+### NoSQL (estágio nosql)
+
+Para o estágio `nosql`, vou utilizar o modelo de documentos, pois ele combina com o arquivo `products.json`, que possui informações como `product_id`, `category`, `brand`, `price` e `title`. A ideia é organizar os produtos em uma coleção de documentos e fazer uma agregação por categoria, seguindo a lógica do MongoDB com o operador `$group`, para contar quantos produtos existem em cada categoria.
+
+Considerei também o modelo chave-valor, mas ele não seria tão adequado porque trabalha com valores que não são facilmente consultados por dentro. Para encontrar as categorias, seria necessário ler os valores um por um. Outra opção seria utilizar o MongoDB, mas isso exigiria um servidor separado. Por isso, vou buscar uma forma de representar a coleção e a agregação dentro do próprio projeto, sem depender de outro serviço.
+### MapReduce (estágio wordcount)
+
+Para o estágio `wordcount`, vou implementar as três etapas do MapReduce em Python: **Map**, **Shuffle/Sort** e **Reduce**.
+
+Com os títulos `Mouse Gamer` e `Teclado Gamer`, as etapas terão as seguintes saídas:
+
+- **Map:** gera os pares `(Mouse, 1)`, `(Gamer, 1)`, `(Teclado, 1)` e `(Gamer, 1)`.
+- **Shuffle/Sort:** agrupa as palavras iguais: `Mouse → [1]`, `Gamer → [1, 1]` e `Teclado → [1]`.
+- **Reduce:** soma as ocorrências: `Mouse = 1`, `Gamer = 2` e `Teclado = 1`.
+
+Considerei utilizar o Hadoop e também o Hadoop Streaming, que permite executar scripts Python dentro do Hadoop. Porém, essas opções exigiriam baixar e instalar os próprios programas do Hadoop, além de configurar e iniciar serviços como o HDFS e o gerenciador de tarefas antes da execução. Por isso, escolhi Python puro, que permite executar o estágio dentro do próprio container Docker, sem precisar de um ambiente Hadoop separado.
+
+Como limitação, essa implementação executa todas as etapas em uma única máquina. Portanto, ela simula o funcionamento do paradigma MapReduce, mas não realiza processamento distribuído de verdade.
 ## 5. Arquitetura
 
 ## 6. Riscos
