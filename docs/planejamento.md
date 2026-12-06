@@ -67,7 +67,7 @@ Considerei utilizar o Hadoop e também o Hadoop Streaming, que permite executar 
 Como limitação, essa implementação executa todas as etapas em uma única máquina. Portanto, ela simula o funcionamento do paradigma MapReduce, mas não realiza processamento distribuído de verdade.
 ## 5. Arquitetura
 
-![Arquitetura do pipeline](img/arquitetura_pipeline.png)
+![Arquitetura do pipeline](img/arquitetura.png)
 ## 6. Riscos
 
 | # | Risco | Impacto | Probabilidade | Mitigação |
