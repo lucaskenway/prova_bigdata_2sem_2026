@@ -1,0 +1,3502 @@
+[
+  {
+    "product_id": 2000,
+    "category": "eletronicos",
+    "brand": "acme",
+    "price": 373.36,
+    "title": "mega tenis acme"
+  },
+  {
+    "product_id": 2001,
+    "category": "livros",
+    "brand": "acme",
+    "price": 341.58,
+    "title": "premium livro acme"
+  },
+  {
+    "product_id": 2002,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 25.57,
+    "title": "super tenis umbrella"
+  },
+  {
+    "product_id": 2003,
+    "category": "livros",
+    "brand": "soylent",
+    "price": 304.99,
+    "title": "premium tenis soylent"
+  },
+  {
+    "product_id": 2004,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 118.02,
+    "title": "premium camiseta umbrella"
+  },
+  {
+    "product_id": 2005,
+    "category": "eletronicos",
+    "brand": "globex",
+    "price": 352.09,
+    "title": "ultra camiseta globex"
+  },
+  {
+    "product_id": 2006,
+    "category": "livros",
+    "brand": "globex",
+    "price": 479.03,
+    "title": "ultra livro globex"
+  },
+  {
+    "product_id": 2007,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 57.39,
+    "title": "ultra camiseta umbrella"
+  },
+  {
+    "product_id": 2008,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 272.75,
+    "title": "basico livro umbrella"
+  },
+  {
+    "product_id": 2009,
+    "category": "moda",
+    "brand": "initech",
+    "price": 416.41,
+    "title": "premium monitor initech"
+  },
+  {
+    "product_id": 2010,
+    "category": "moda",
+    "brand": "globex",
+    "price": 355.24,
+    "title": "super tenis globex"
+  },
+  {
+    "product_id": 2011,
+    "category": "casa",
+    "brand": "acme",
+    "price": 429.11,
+    "title": "super mochila acme"
+  },
+  {
+    "product_id": 2012,
+    "category": "casa",
+    "brand": "umbrella",
+    "price": 321.49,
+    "title": "ultra panela umbrella"
+  },
+  {
+    "product_id": 2013,
+    "category": "casa",
+    "brand": "initech",
+    "price": 112.66,
+    "title": "ultra livro initech"
+  },
+  {
+    "product_id": 2014,
+    "category": "moda",
+    "brand": "globex",
+    "price": 271.73,
+    "title": "mega panela globex"
+  },
+  {
+    "product_id": 2015,
+    "category": "esporte",
+    "brand": "umbrella",
+    "price": 142.27,
+    "title": "premium tenis umbrella"
+  },
+  {
+    "product_id": 2016,
+    "category": "casa",
+    "brand": "acme",
+    "price": 122.23,
+    "title": "super monitor acme"
+  },
+  {
+    "product_id": 2017,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 42.43,
+    "title": "premium monitor initech"
+  },
+  {
+    "product_id": 2018,
+    "category": "livros",
+    "brand": "umbrella",
+    "price": 203.86,
+    "title": "basico panela umbrella"
+  },
+  {
+    "product_id": 2019,
+    "category": "casa",
+    "brand": "globex",
+    "price": 130.85,
+    "title": "premium camiseta globex"
+  },
+  {
+    "product_id": 2020,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 449.93,
+    "title": "basico monitor umbrella"
+  },
+  {
+    "product_id": 2021,
+    "category": "livros",
+    "brand": "globex",
+    "price": 259.67,
+    "title": "super fone globex"
+  },
+  {
+    "product_id": 2022,
+    "category": "eletronicos",
+    "brand": "globex",
+    "price": 317.45,
+    "title": "basico livro globex"
+  },
+  {
+    "product_id": 2023,
+    "category": "esporte",
+    "brand": "umbrella",
+    "price": 301.99,
+    "title": "basico camiseta umbrella"
+  },
+  {
+    "product_id": 2024,
+    "category": "moda",
+    "brand": "acme",
+    "price": 343.34,
+    "title": "super camiseta acme"
+  },
+  {
+    "product_id": 2025,
+    "category": "casa",
+    "brand": "acme",
+    "price": 153.82,
+    "title": "mega cadeira acme"
+  },
+  {
+    "product_id": 2026,
+    "category": "eletronicos",
+    "brand": "initech",
+    "price": 486.23,
+    "title": "mega livro initech"
+  },
+  {
+    "product_id": 2027,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 308.4,
+    "title": "mega monitor soylent"
+  },
+  {
+    "product_id": 2028,
+    "category": "livros",
+    "brand": "soylent",
+    "price": 477.21,
+    "title": "premium fone soylent"
+  },
+  {
+    "product_id": 2029,
+    "category": "moda",
+    "brand": "initech",
+    "price": 249.42,
+    "title": "super monitor initech"
+  },
+  {
+    "product_id": 2030,
+    "category": "casa",
+    "brand": "globex",
+    "price": 38.38,
+    "title": "premium livro globex"
+  },
+  {
+    "product_id": 2031,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 409.85,
+    "title": "premium panela umbrella"
+  },
+  {
+    "product_id": 2032,
+    "category": "livros",
+    "brand": "umbrella",
+    "price": 473.96,
+    "title": "mega camiseta umbrella"
+  },
+  {
+    "product_id": 2033,
+    "category": "moda",
+    "brand": "soylent",
+    "price": 217.34,
+    "title": "mega tenis soylent"
+  },
+  {
+    "product_id": 2034,
+    "category": "casa",
+    "brand": "umbrella",
+    "price": 497.62,
+    "title": "ultra cadeira umbrella"
+  },
+  {
+    "product_id": 2035,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 69.29,
+    "title": "mega livro umbrella"
+  },
+  {
+    "product_id": 2036,
+    "category": "casa",
+    "brand": "acme",
+    "price": 298.27,
+    "title": "mega tenis acme"
+  },
+  {
+    "product_id": 2037,
+    "category": "eletronicos",
+    "brand": "acme",
+    "price": 356.84,
+    "title": "super tenis acme"
+  },
+  {
+    "product_id": 2038,
+    "category": "eletronicos",
+    "brand": "acme",
+    "price": 431.22,
+    "title": "super tenis acme"
+  },
+  {
+    "product_id": 2039,
+    "category": "casa",
+    "brand": "umbrella",
+    "price": 114.98,
+    "title": "mega cadeira umbrella"
+  },
+  {
+    "product_id": 2040,
+    "category": "livros",
+    "brand": "umbrella",
+    "price": 405.67,
+    "title": "mega livro umbrella"
+  },
+  {
+    "product_id": 2041,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 183.61,
+    "title": "basico cadeira umbrella"
+  },
+  {
+    "product_id": 2042,
+    "category": "eletronicos",
+    "brand": "acme",
+    "price": 39.7,
+    "title": "ultra livro acme"
+  },
+  {
+    "product_id": 2043,
+    "category": "livros",
+    "brand": "globex",
+    "price": 103.2,
+    "title": "basico panela globex"
+  },
+  {
+    "product_id": 2044,
+    "category": "esporte",
+    "brand": "globex",
+    "price": 146.49,
+    "title": "mega livro globex"
+  },
+  {
+    "product_id": 2045,
+    "category": "esporte",
+    "brand": "soylent",
+    "price": 57.98,
+    "title": "premium fone soylent"
+  },
+  {
+    "product_id": 2046,
+    "category": "eletronicos",
+    "brand": "globex",
+    "price": 91.49,
+    "title": "basico cadeira globex"
+  },
+  {
+    "product_id": 2047,
+    "category": "livros",
+    "brand": "umbrella",
+    "price": 452.2,
+    "title": "mega mochila umbrella"
+  },
+  {
+    "product_id": 2048,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 139.95,
+    "title": "basico camiseta umbrella"
+  },
+  {
+    "product_id": 2049,
+    "category": "esporte",
+    "brand": "soylent",
+    "price": 334.32,
+    "title": "basico panela soylent"
+  },
+  {
+    "product_id": 2050,
+    "category": "livros",
+    "brand": "initech",
+    "price": 116.67,
+    "title": "super fone initech"
+  },
+  {
+    "product_id": 2051,
+    "category": "casa",
+    "brand": "acme",
+    "price": 34.57,
+    "title": "basico panela acme"
+  },
+  {
+    "product_id": 2052,
+    "category": "eletronicos",
+    "brand": "soylent",
+    "price": 49.25,
+    "title": "mega livro soylent"
+  },
+  {
+    "product_id": 2053,
+    "category": "moda",
+    "brand": "acme",
+    "price": 340.85,
+    "title": "mega mochila acme"
+  },
+  {
+    "product_id": 2054,
+    "category": "eletronicos",
+    "brand": "soylent",
+    "price": 130.65,
+    "title": "premium fone soylent"
+  },
+  {
+    "product_id": 2055,
+    "category": "moda",
+    "brand": "acme",
+    "price": 215.42,
+    "title": "premium monitor acme"
+  },
+  {
+    "product_id": 2056,
+    "category": "casa",
+    "brand": "globex",
+    "price": 338.17,
+    "title": "ultra tenis globex"
+  },
+  {
+    "product_id": 2057,
+    "category": "casa",
+    "brand": "umbrella",
+    "price": 74.13,
+    "title": "ultra cadeira umbrella"
+  },
+  {
+    "product_id": 2058,
+    "category": "casa",
+    "brand": "acme",
+    "price": 14.56,
+    "title": "premium livro acme"
+  },
+  {
+    "product_id": 2059,
+    "category": "eletronicos",
+    "brand": "soylent",
+    "price": 114.45,
+    "title": "ultra panela soylent"
+  },
+  {
+    "product_id": 2060,
+    "category": "casa",
+    "brand": "acme",
+    "price": 440.84,
+    "title": "ultra camiseta acme"
+  },
+  {
+    "product_id": 2061,
+    "category": "livros",
+    "brand": "umbrella",
+    "price": 418.54,
+    "title": "ultra fone umbrella"
+  },
+  {
+    "product_id": 2062,
+    "category": "moda",
+    "brand": "initech",
+    "price": 466.56,
+    "title": "super panela initech"
+  },
+  {
+    "product_id": 2063,
+    "category": "casa",
+    "brand": "acme",
+    "price": 445.96,
+    "title": "premium panela acme"
+  },
+  {
+    "product_id": 2064,
+    "category": "casa",
+    "brand": "initech",
+    "price": 306.37,
+    "title": "ultra tenis initech"
+  },
+  {
+    "product_id": 2065,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 249.38,
+    "title": "super livro soylent"
+  },
+  {
+    "product_id": 2066,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 31.6,
+    "title": "ultra panela initech"
+  },
+  {
+    "product_id": 2067,
+    "category": "casa",
+    "brand": "globex",
+    "price": 373.2,
+    "title": "premium mochila globex"
+  },
+  {
+    "product_id": 2068,
+    "category": "moda",
+    "brand": "acme",
+    "price": 64.82,
+    "title": "mega fone acme"
+  },
+  {
+    "product_id": 2069,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 280.74,
+    "title": "basico panela soylent"
+  },
+  {
+    "product_id": 2070,
+    "category": "eletronicos",
+    "brand": "initech",
+    "price": 188.68,
+    "title": "super monitor initech"
+  },
+  {
+    "product_id": 2071,
+    "category": "livros",
+    "brand": "globex",
+    "price": 336.8,
+    "title": "ultra mochila globex"
+  },
+  {
+    "product_id": 2072,
+    "category": "moda",
+    "brand": "globex",
+    "price": 463.62,
+    "title": "mega panela globex"
+  },
+  {
+    "product_id": 2073,
+    "category": "livros",
+    "brand": "umbrella",
+    "price": 22.15,
+    "title": "ultra mochila umbrella"
+  },
+  {
+    "product_id": 2074,
+    "category": "livros",
+    "brand": "initech",
+    "price": 88.01,
+    "title": "super mochila initech"
+  },
+  {
+    "product_id": 2075,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 118.99,
+    "title": "basico monitor umbrella"
+  },
+  {
+    "product_id": 2076,
+    "category": "casa",
+    "brand": "globex",
+    "price": 119.23,
+    "title": "mega mochila globex"
+  },
+  {
+    "product_id": 2077,
+    "category": "casa",
+    "brand": "initech",
+    "price": 433.53,
+    "title": "ultra monitor initech"
+  },
+  {
+    "product_id": 2078,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 342.96,
+    "title": "premium monitor umbrella"
+  },
+  {
+    "product_id": 2079,
+    "category": "eletronicos",
+    "brand": "acme",
+    "price": 439.75,
+    "title": "ultra panela acme"
+  },
+  {
+    "product_id": 2080,
+    "category": "moda",
+    "brand": "initech",
+    "price": 28.75,
+    "title": "premium mochila initech"
+  },
+  {
+    "product_id": 2081,
+    "category": "casa",
+    "brand": "initech",
+    "price": 223.83,
+    "title": "premium livro initech"
+  },
+  {
+    "product_id": 2082,
+    "category": "esporte",
+    "brand": "soylent",
+    "price": 103.14,
+    "title": "super mochila soylent"
+  },
+  {
+    "product_id": 2083,
+    "category": "eletronicos",
+    "brand": "soylent",
+    "price": 463.53,
+    "title": "premium tenis soylent"
+  },
+  {
+    "product_id": 2084,
+    "category": "casa",
+    "brand": "umbrella",
+    "price": 44.29,
+    "title": "ultra monitor umbrella"
+  },
+  {
+    "product_id": 2085,
+    "category": "eletronicos",
+    "brand": "initech",
+    "price": 258.49,
+    "title": "basico monitor initech"
+  },
+  {
+    "product_id": 2086,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 281.66,
+    "title": "mega mochila initech"
+  },
+  {
+    "product_id": 2087,
+    "category": "esporte",
+    "brand": "globex",
+    "price": 311.6,
+    "title": "ultra mochila globex"
+  },
+  {
+    "product_id": 2088,
+    "category": "moda",
+    "brand": "acme",
+    "price": 158.9,
+    "title": "mega mochila acme"
+  },
+  {
+    "product_id": 2089,
+    "category": "moda",
+    "brand": "soylent",
+    "price": 330.81,
+    "title": "basico cadeira soylent"
+  },
+  {
+    "product_id": 2090,
+    "category": "esporte",
+    "brand": "globex",
+    "price": 260.48,
+    "title": "mega livro globex"
+  },
+  {
+    "product_id": 2091,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 335.29,
+    "title": "premium monitor soylent"
+  },
+  {
+    "product_id": 2092,
+    "category": "eletronicos",
+    "brand": "globex",
+    "price": 339.67,
+    "title": "mega tenis globex"
+  },
+  {
+    "product_id": 2093,
+    "category": "livros",
+    "brand": "acme",
+    "price": 32.64,
+    "title": "basico livro acme"
+  },
+  {
+    "product_id": 2094,
+    "category": "esporte",
+    "brand": "umbrella",
+    "price": 444.21,
+    "title": "premium tenis umbrella"
+  },
+  {
+    "product_id": 2095,
+    "category": "esporte",
+    "brand": "umbrella",
+    "price": 205.83,
+    "title": "mega fone umbrella"
+  },
+  {
+    "product_id": 2096,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 117.23,
+    "title": "premium cadeira umbrella"
+  },
+  {
+    "product_id": 2097,
+    "category": "eletronicos",
+    "brand": "soylent",
+    "price": 132.11,
+    "title": "super cadeira soylent"
+  },
+  {
+    "product_id": 2098,
+    "category": "livros",
+    "brand": "umbrella",
+    "price": 337.11,
+    "title": "premium monitor umbrella"
+  },
+  {
+    "product_id": 2099,
+    "category": "esporte",
+    "brand": "soylent",
+    "price": 409.35,
+    "title": "premium mochila soylent"
+  },
+  {
+    "product_id": 2100,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 449.63,
+    "title": "basico cadeira umbrella"
+  },
+  {
+    "product_id": 2101,
+    "category": "casa",
+    "brand": "globex",
+    "price": 421.53,
+    "title": "ultra cadeira globex"
+  },
+  {
+    "product_id": 2102,
+    "category": "livros",
+    "brand": "initech",
+    "price": 225.54,
+    "title": "ultra tenis initech"
+  },
+  {
+    "product_id": 2103,
+    "category": "casa",
+    "brand": "initech",
+    "price": 166.66,
+    "title": "premium livro initech"
+  },
+  {
+    "product_id": 2104,
+    "category": "livros",
+    "brand": "globex",
+    "price": 123.32,
+    "title": "mega tenis globex"
+  },
+  {
+    "product_id": 2105,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 209.72,
+    "title": "premium cadeira umbrella"
+  },
+  {
+    "product_id": 2106,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 111.35,
+    "title": "basico mochila acme"
+  },
+  {
+    "product_id": 2107,
+    "category": "moda",
+    "brand": "acme",
+    "price": 429.8,
+    "title": "premium mochila acme"
+  },
+  {
+    "product_id": 2108,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 471.94,
+    "title": "ultra mochila acme"
+  },
+  {
+    "product_id": 2109,
+    "category": "esporte",
+    "brand": "soylent",
+    "price": 376.28,
+    "title": "premium tenis soylent"
+  },
+  {
+    "product_id": 2110,
+    "category": "esporte",
+    "brand": "globex",
+    "price": 143.74,
+    "title": "basico fone globex"
+  },
+  {
+    "product_id": 2111,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 337.75,
+    "title": "basico panela initech"
+  },
+  {
+    "product_id": 2112,
+    "category": "esporte",
+    "brand": "globex",
+    "price": 490.55,
+    "title": "premium fone globex"
+  },
+  {
+    "product_id": 2113,
+    "category": "esporte",
+    "brand": "soylent",
+    "price": 286.55,
+    "title": "super livro soylent"
+  },
+  {
+    "product_id": 2114,
+    "category": "esporte",
+    "brand": "globex",
+    "price": 434.76,
+    "title": "mega fone globex"
+  },
+  {
+    "product_id": 2115,
+    "category": "casa",
+    "brand": "umbrella",
+    "price": 170.4,
+    "title": "basico monitor umbrella"
+  },
+  {
+    "product_id": 2116,
+    "category": "casa",
+    "brand": "umbrella",
+    "price": 146.35,
+    "title": "basico camiseta umbrella"
+  },
+  {
+    "product_id": 2117,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 19.5,
+    "title": "premium fone umbrella"
+  },
+  {
+    "product_id": 2118,
+    "category": "casa",
+    "brand": "globex",
+    "price": 328.57,
+    "title": "super fone globex"
+  },
+  {
+    "product_id": 2119,
+    "category": "livros",
+    "brand": "globex",
+    "price": 421.22,
+    "title": "premium panela globex"
+  },
+  {
+    "product_id": 2120,
+    "category": "livros",
+    "brand": "globex",
+    "price": 242.04,
+    "title": "super tenis globex"
+  },
+  {
+    "product_id": 2121,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 385.78,
+    "title": "mega livro initech"
+  },
+  {
+    "product_id": 2122,
+    "category": "livros",
+    "brand": "initech",
+    "price": 62.97,
+    "title": "super camiseta initech"
+  },
+  {
+    "product_id": 2123,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 204.36,
+    "title": "mega livro umbrella"
+  },
+  {
+    "product_id": 2124,
+    "category": "moda",
+    "brand": "globex",
+    "price": 59.93,
+    "title": "ultra livro globex"
+  },
+  {
+    "product_id": 2125,
+    "category": "moda",
+    "brand": "acme",
+    "price": 180.13,
+    "title": "basico monitor acme"
+  },
+  {
+    "product_id": 2126,
+    "category": "eletronicos",
+    "brand": "soylent",
+    "price": 327.3,
+    "title": "super mochila soylent"
+  },
+  {
+    "product_id": 2127,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 222.43,
+    "title": "ultra cadeira acme"
+  },
+  {
+    "product_id": 2128,
+    "category": "livros",
+    "brand": "umbrella",
+    "price": 96.31,
+    "title": "premium camiseta umbrella"
+  },
+  {
+    "product_id": 2129,
+    "category": "moda",
+    "brand": "soylent",
+    "price": 389.57,
+    "title": "basico mochila soylent"
+  },
+  {
+    "product_id": 2130,
+    "category": "moda",
+    "brand": "initech",
+    "price": 167.93,
+    "title": "mega livro initech"
+  },
+  {
+    "product_id": 2131,
+    "category": "casa",
+    "brand": "umbrella",
+    "price": 129.49,
+    "title": "basico mochila umbrella"
+  },
+  {
+    "product_id": 2132,
+    "category": "casa",
+    "brand": "acme",
+    "price": 252.21,
+    "title": "ultra panela acme"
+  },
+  {
+    "product_id": 2133,
+    "category": "esporte",
+    "brand": "globex",
+    "price": 183.86,
+    "title": "ultra monitor globex"
+  },
+  {
+    "product_id": 2134,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 353.58,
+    "title": "ultra fone soylent"
+  },
+  {
+    "product_id": 2135,
+    "category": "moda",
+    "brand": "globex",
+    "price": 51.95,
+    "title": "basico cadeira globex"
+  },
+  {
+    "product_id": 2136,
+    "category": "moda",
+    "brand": "globex",
+    "price": 348.4,
+    "title": "basico cadeira globex"
+  },
+  {
+    "product_id": 2137,
+    "category": "eletronicos",
+    "brand": "acme",
+    "price": 154.18,
+    "title": "basico tenis acme"
+  },
+  {
+    "product_id": 2138,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 190.82,
+    "title": "premium monitor soylent"
+  },
+  {
+    "product_id": 2139,
+    "category": "esporte",
+    "brand": "soylent",
+    "price": 172.09,
+    "title": "basico camiseta soylent"
+  },
+  {
+    "product_id": 2140,
+    "category": "casa",
+    "brand": "initech",
+    "price": 122.96,
+    "title": "mega monitor initech"
+  },
+  {
+    "product_id": 2141,
+    "category": "eletronicos",
+    "brand": "soylent",
+    "price": 475.93,
+    "title": "mega tenis soylent"
+  },
+  {
+    "product_id": 2142,
+    "category": "livros",
+    "brand": "umbrella",
+    "price": 145.48,
+    "title": "premium camiseta umbrella"
+  },
+  {
+    "product_id": 2143,
+    "category": "eletronicos",
+    "brand": "globex",
+    "price": 155.16,
+    "title": "ultra panela globex"
+  },
+  {
+    "product_id": 2144,
+    "category": "casa",
+    "brand": "acme",
+    "price": 356.93,
+    "title": "mega camiseta acme"
+  },
+  {
+    "product_id": 2145,
+    "category": "eletronicos",
+    "brand": "acme",
+    "price": 281.15,
+    "title": "mega cadeira acme"
+  },
+  {
+    "product_id": 2146,
+    "category": "eletronicos",
+    "brand": "acme",
+    "price": 291.29,
+    "title": "basico cadeira acme"
+  },
+  {
+    "product_id": 2147,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 100.34,
+    "title": "super camiseta initech"
+  },
+  {
+    "product_id": 2148,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 412.84,
+    "title": "basico cadeira acme"
+  },
+  {
+    "product_id": 2149,
+    "category": "eletronicos",
+    "brand": "soylent",
+    "price": 318.43,
+    "title": "super panela soylent"
+  },
+  {
+    "product_id": 2150,
+    "category": "livros",
+    "brand": "soylent",
+    "price": 475.07,
+    "title": "super tenis soylent"
+  },
+  {
+    "product_id": 2151,
+    "category": "eletronicos",
+    "brand": "soylent",
+    "price": 384.58,
+    "title": "premium tenis soylent"
+  },
+  {
+    "product_id": 2152,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 230.75,
+    "title": "basico camiseta umbrella"
+  },
+  {
+    "product_id": 2153,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 159.64,
+    "title": "premium fone umbrella"
+  },
+  {
+    "product_id": 2154,
+    "category": "moda",
+    "brand": "acme",
+    "price": 474.32,
+    "title": "mega tenis acme"
+  },
+  {
+    "product_id": 2155,
+    "category": "casa",
+    "brand": "acme",
+    "price": 86.96,
+    "title": "mega livro acme"
+  },
+  {
+    "product_id": 2156,
+    "category": "livros",
+    "brand": "acme",
+    "price": 210.17,
+    "title": "premium cadeira acme"
+  },
+  {
+    "product_id": 2157,
+    "category": "casa",
+    "brand": "acme",
+    "price": 123.42,
+    "title": "ultra cadeira acme"
+  },
+  {
+    "product_id": 2158,
+    "category": "eletronicos",
+    "brand": "globex",
+    "price": 462.72,
+    "title": "premium tenis globex"
+  },
+  {
+    "product_id": 2159,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 276.84,
+    "title": "mega camiseta acme"
+  },
+  {
+    "product_id": 2160,
+    "category": "livros",
+    "brand": "acme",
+    "price": 39.22,
+    "title": "ultra camiseta acme"
+  },
+  {
+    "product_id": 2161,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 239.66,
+    "title": "ultra mochila acme"
+  },
+  {
+    "product_id": 2162,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 274.59,
+    "title": "basico livro soylent"
+  },
+  {
+    "product_id": 2163,
+    "category": "moda",
+    "brand": "acme",
+    "price": 445.82,
+    "title": "ultra camiseta acme"
+  },
+  {
+    "product_id": 2164,
+    "category": "eletronicos",
+    "brand": "acme",
+    "price": 122.17,
+    "title": "premium fone acme"
+  },
+  {
+    "product_id": 2165,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 29.71,
+    "title": "mega cadeira soylent"
+  },
+  {
+    "product_id": 2166,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 458.88,
+    "title": "mega mochila umbrella"
+  },
+  {
+    "product_id": 2167,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 240.31,
+    "title": "basico monitor acme"
+  },
+  {
+    "product_id": 2168,
+    "category": "casa",
+    "brand": "acme",
+    "price": 430.29,
+    "title": "ultra mochila acme"
+  },
+  {
+    "product_id": 2169,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 334.67,
+    "title": "basico fone initech"
+  },
+  {
+    "product_id": 2170,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 164.11,
+    "title": "ultra livro acme"
+  },
+  {
+    "product_id": 2171,
+    "category": "esporte",
+    "brand": "soylent",
+    "price": 414.21,
+    "title": "super cadeira soylent"
+  },
+  {
+    "product_id": 2172,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 101.92,
+    "title": "ultra cadeira acme"
+  },
+  {
+    "product_id": 2173,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 109.74,
+    "title": "premium panela acme"
+  },
+  {
+    "product_id": 2174,
+    "category": "casa",
+    "brand": "umbrella",
+    "price": 441.61,
+    "title": "basico livro umbrella"
+  },
+  {
+    "product_id": 2175,
+    "category": "eletronicos",
+    "brand": "soylent",
+    "price": 401.66,
+    "title": "mega camiseta soylent"
+  },
+  {
+    "product_id": 2176,
+    "category": "moda",
+    "brand": "acme",
+    "price": 280.6,
+    "title": "super tenis acme"
+  },
+  {
+    "product_id": 2177,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 474.06,
+    "title": "mega cadeira umbrella"
+  },
+  {
+    "product_id": 2178,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 355.65,
+    "title": "basico cadeira soylent"
+  },
+  {
+    "product_id": 2179,
+    "category": "esporte",
+    "brand": "globex",
+    "price": 233.83,
+    "title": "mega mochila globex"
+  },
+  {
+    "product_id": 2180,
+    "category": "livros",
+    "brand": "soylent",
+    "price": 259.04,
+    "title": "mega livro soylent"
+  },
+  {
+    "product_id": 2181,
+    "category": "casa",
+    "brand": "umbrella",
+    "price": 176.54,
+    "title": "premium camiseta umbrella"
+  },
+  {
+    "product_id": 2182,
+    "category": "eletronicos",
+    "brand": "initech",
+    "price": 365.76,
+    "title": "premium cadeira initech"
+  },
+  {
+    "product_id": 2183,
+    "category": "livros",
+    "brand": "umbrella",
+    "price": 273.9,
+    "title": "ultra monitor umbrella"
+  },
+  {
+    "product_id": 2184,
+    "category": "moda",
+    "brand": "soylent",
+    "price": 194.83,
+    "title": "ultra tenis soylent"
+  },
+  {
+    "product_id": 2185,
+    "category": "livros",
+    "brand": "soylent",
+    "price": 197.66,
+    "title": "basico fone soylent"
+  },
+  {
+    "product_id": 2186,
+    "category": "casa",
+    "brand": "umbrella",
+    "price": 355.56,
+    "title": "basico mochila umbrella"
+  },
+  {
+    "product_id": 2187,
+    "category": "livros",
+    "brand": "umbrella",
+    "price": 482.76,
+    "title": "mega monitor umbrella"
+  },
+  {
+    "product_id": 2188,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 58.86,
+    "title": "basico fone umbrella"
+  },
+  {
+    "product_id": 2189,
+    "category": "livros",
+    "brand": "umbrella",
+    "price": 436.76,
+    "title": "mega livro umbrella"
+  },
+  {
+    "product_id": 2190,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 175.9,
+    "title": "basico livro initech"
+  },
+  {
+    "product_id": 2191,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 196.2,
+    "title": "ultra cadeira soylent"
+  },
+  {
+    "product_id": 2192,
+    "category": "moda",
+    "brand": "acme",
+    "price": 312.56,
+    "title": "mega camiseta acme"
+  },
+  {
+    "product_id": 2193,
+    "category": "livros",
+    "brand": "acme",
+    "price": 222.65,
+    "title": "super livro acme"
+  },
+  {
+    "product_id": 2194,
+    "category": "esporte",
+    "brand": "globex",
+    "price": 350.06,
+    "title": "super fone globex"
+  },
+  {
+    "product_id": 2195,
+    "category": "casa",
+    "brand": "acme",
+    "price": 153.75,
+    "title": "ultra mochila acme"
+  },
+  {
+    "product_id": 2196,
+    "category": "livros",
+    "brand": "globex",
+    "price": 270.27,
+    "title": "premium panela globex"
+  },
+  {
+    "product_id": 2197,
+    "category": "livros",
+    "brand": "globex",
+    "price": 48.69,
+    "title": "basico tenis globex"
+  },
+  {
+    "product_id": 2198,
+    "category": "esporte",
+    "brand": "soylent",
+    "price": 80.13,
+    "title": "basico camiseta soylent"
+  },
+  {
+    "product_id": 2199,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 336.75,
+    "title": "basico camiseta initech"
+  },
+  {
+    "product_id": 2200,
+    "category": "moda",
+    "brand": "globex",
+    "price": 46.19,
+    "title": "ultra camiseta globex"
+  },
+  {
+    "product_id": 2201,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 233.85,
+    "title": "ultra tenis initech"
+  },
+  {
+    "product_id": 2202,
+    "category": "esporte",
+    "brand": "umbrella",
+    "price": 62.26,
+    "title": "basico monitor umbrella"
+  },
+  {
+    "product_id": 2203,
+    "category": "moda",
+    "brand": "initech",
+    "price": 496.42,
+    "title": "ultra fone initech"
+  },
+  {
+    "product_id": 2204,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 13.97,
+    "title": "super cadeira initech"
+  },
+  {
+    "product_id": 2205,
+    "category": "casa",
+    "brand": "globex",
+    "price": 307.46,
+    "title": "ultra tenis globex"
+  },
+  {
+    "product_id": 2206,
+    "category": "livros",
+    "brand": "soylent",
+    "price": 132.81,
+    "title": "mega livro soylent"
+  },
+  {
+    "product_id": 2207,
+    "category": "eletronicos",
+    "brand": "initech",
+    "price": 396.42,
+    "title": "super monitor initech"
+  },
+  {
+    "product_id": 2208,
+    "category": "livros",
+    "brand": "acme",
+    "price": 455.72,
+    "title": "ultra mochila acme"
+  },
+  {
+    "product_id": 2209,
+    "category": "livros",
+    "brand": "globex",
+    "price": 74.76,
+    "title": "premium monitor globex"
+  },
+  {
+    "product_id": 2210,
+    "category": "moda",
+    "brand": "soylent",
+    "price": 457.61,
+    "title": "mega camiseta soylent"
+  },
+  {
+    "product_id": 2211,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 375.81,
+    "title": "ultra livro initech"
+  },
+  {
+    "product_id": 2212,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 78.97,
+    "title": "mega mochila acme"
+  },
+  {
+    "product_id": 2213,
+    "category": "moda",
+    "brand": "initech",
+    "price": 54.25,
+    "title": "basico fone initech"
+  },
+  {
+    "product_id": 2214,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 70.56,
+    "title": "ultra camiseta soylent"
+  },
+  {
+    "product_id": 2215,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 412.98,
+    "title": "ultra livro umbrella"
+  },
+  {
+    "product_id": 2216,
+    "category": "livros",
+    "brand": "umbrella",
+    "price": 22.26,
+    "title": "premium monitor umbrella"
+  },
+  {
+    "product_id": 2217,
+    "category": "moda",
+    "brand": "globex",
+    "price": 327.35,
+    "title": "basico camiseta globex"
+  },
+  {
+    "product_id": 2218,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 78.49,
+    "title": "super camiseta acme"
+  },
+  {
+    "product_id": 2219,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 57.62,
+    "title": "premium panela acme"
+  },
+  {
+    "product_id": 2220,
+    "category": "esporte",
+    "brand": "umbrella",
+    "price": 191.8,
+    "title": "premium mochila umbrella"
+  },
+  {
+    "product_id": 2221,
+    "category": "moda",
+    "brand": "globex",
+    "price": 443.85,
+    "title": "super cadeira globex"
+  },
+  {
+    "product_id": 2222,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 470.14,
+    "title": "ultra fone umbrella"
+  },
+  {
+    "product_id": 2223,
+    "category": "casa",
+    "brand": "globex",
+    "price": 227.26,
+    "title": "mega monitor globex"
+  },
+  {
+    "product_id": 2224,
+    "category": "eletronicos",
+    "brand": "initech",
+    "price": 276.79,
+    "title": "ultra fone initech"
+  },
+  {
+    "product_id": 2225,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 103.01,
+    "title": "super cadeira initech"
+  },
+  {
+    "product_id": 2226,
+    "category": "eletronicos",
+    "brand": "globex",
+    "price": 324.44,
+    "title": "premium fone globex"
+  },
+  {
+    "product_id": 2227,
+    "category": "eletronicos",
+    "brand": "initech",
+    "price": 129.35,
+    "title": "mega tenis initech"
+  },
+  {
+    "product_id": 2228,
+    "category": "eletronicos",
+    "brand": "soylent",
+    "price": 111.51,
+    "title": "mega tenis soylent"
+  },
+  {
+    "product_id": 2229,
+    "category": "casa",
+    "brand": "globex",
+    "price": 396.44,
+    "title": "premium fone globex"
+  },
+  {
+    "product_id": 2230,
+    "category": "casa",
+    "brand": "globex",
+    "price": 493.89,
+    "title": "premium camiseta globex"
+  },
+  {
+    "product_id": 2231,
+    "category": "livros",
+    "brand": "acme",
+    "price": 333.92,
+    "title": "super panela acme"
+  },
+  {
+    "product_id": 2232,
+    "category": "eletronicos",
+    "brand": "initech",
+    "price": 397.09,
+    "title": "mega monitor initech"
+  },
+  {
+    "product_id": 2233,
+    "category": "eletronicos",
+    "brand": "globex",
+    "price": 140.03,
+    "title": "mega mochila globex"
+  },
+  {
+    "product_id": 2234,
+    "category": "moda",
+    "brand": "acme",
+    "price": 375.38,
+    "title": "basico cadeira acme"
+  },
+  {
+    "product_id": 2235,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 300.9,
+    "title": "basico tenis soylent"
+  },
+  {
+    "product_id": 2236,
+    "category": "moda",
+    "brand": "acme",
+    "price": 366.35,
+    "title": "premium camiseta acme"
+  },
+  {
+    "product_id": 2237,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 39.8,
+    "title": "basico mochila acme"
+  },
+  {
+    "product_id": 2238,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 250.23,
+    "title": "basico livro acme"
+  },
+  {
+    "product_id": 2239,
+    "category": "eletronicos",
+    "brand": "initech",
+    "price": 308.07,
+    "title": "super panela initech"
+  },
+  {
+    "product_id": 2240,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 320.21,
+    "title": "premium monitor soylent"
+  },
+  {
+    "product_id": 2241,
+    "category": "esporte",
+    "brand": "soylent",
+    "price": 269.97,
+    "title": "basico mochila soylent"
+  },
+  {
+    "product_id": 2242,
+    "category": "eletronicos",
+    "brand": "acme",
+    "price": 427.87,
+    "title": "premium tenis acme"
+  },
+  {
+    "product_id": 2243,
+    "category": "esporte",
+    "brand": "umbrella",
+    "price": 445.16,
+    "title": "basico monitor umbrella"
+  },
+  {
+    "product_id": 2244,
+    "category": "esporte",
+    "brand": "umbrella",
+    "price": 213.83,
+    "title": "super monitor umbrella"
+  },
+  {
+    "product_id": 2245,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 335.9,
+    "title": "ultra panela initech"
+  },
+  {
+    "product_id": 2246,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 54.7,
+    "title": "super livro acme"
+  },
+  {
+    "product_id": 2247,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 374.85,
+    "title": "ultra panela acme"
+  },
+  {
+    "product_id": 2248,
+    "category": "moda",
+    "brand": "acme",
+    "price": 297.37,
+    "title": "premium monitor acme"
+  },
+  {
+    "product_id": 2249,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 183.26,
+    "title": "basico fone umbrella"
+  },
+  {
+    "product_id": 2250,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 163.1,
+    "title": "super tenis soylent"
+  },
+  {
+    "product_id": 2251,
+    "category": "livros",
+    "brand": "umbrella",
+    "price": 119.88,
+    "title": "super monitor umbrella"
+  },
+  {
+    "product_id": 2252,
+    "category": "moda",
+    "brand": "initech",
+    "price": 66.29,
+    "title": "ultra tenis initech"
+  },
+  {
+    "product_id": 2253,
+    "category": "esporte",
+    "brand": "soylent",
+    "price": 487.53,
+    "title": "premium fone soylent"
+  },
+  {
+    "product_id": 2254,
+    "category": "moda",
+    "brand": "initech",
+    "price": 24.19,
+    "title": "ultra camiseta initech"
+  },
+  {
+    "product_id": 2255,
+    "category": "casa",
+    "brand": "initech",
+    "price": 12.99,
+    "title": "mega mochila initech"
+  },
+  {
+    "product_id": 2256,
+    "category": "eletronicos",
+    "brand": "globex",
+    "price": 373.07,
+    "title": "super livro globex"
+  },
+  {
+    "product_id": 2257,
+    "category": "moda",
+    "brand": "globex",
+    "price": 194.34,
+    "title": "basico monitor globex"
+  },
+  {
+    "product_id": 2258,
+    "category": "livros",
+    "brand": "initech",
+    "price": 162.7,
+    "title": "ultra livro initech"
+  },
+  {
+    "product_id": 2259,
+    "category": "eletronicos",
+    "brand": "globex",
+    "price": 87.13,
+    "title": "premium fone globex"
+  },
+  {
+    "product_id": 2260,
+    "category": "eletronicos",
+    "brand": "initech",
+    "price": 227.13,
+    "title": "basico cadeira initech"
+  },
+  {
+    "product_id": 2261,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 212.95,
+    "title": "mega livro umbrella"
+  },
+  {
+    "product_id": 2262,
+    "category": "casa",
+    "brand": "umbrella",
+    "price": 64.34,
+    "title": "premium cadeira umbrella"
+  },
+  {
+    "product_id": 2263,
+    "category": "moda",
+    "brand": "initech",
+    "price": 32.25,
+    "title": "basico fone initech"
+  },
+  {
+    "product_id": 2264,
+    "category": "eletronicos",
+    "brand": "globex",
+    "price": 157.7,
+    "title": "mega panela globex"
+  },
+  {
+    "product_id": 2265,
+    "category": "casa",
+    "brand": "initech",
+    "price": 170.78,
+    "title": "super cadeira initech"
+  },
+  {
+    "product_id": 2266,
+    "category": "esporte",
+    "brand": "globex",
+    "price": 73.3,
+    "title": "premium tenis globex"
+  },
+  {
+    "product_id": 2267,
+    "category": "moda",
+    "brand": "soylent",
+    "price": 418.34,
+    "title": "ultra livro soylent"
+  },
+  {
+    "product_id": 2268,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 223.75,
+    "title": "basico livro acme"
+  },
+  {
+    "product_id": 2269,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 220.35,
+    "title": "basico mochila soylent"
+  },
+  {
+    "product_id": 2270,
+    "category": "casa",
+    "brand": "acme",
+    "price": 208.47,
+    "title": "ultra panela acme"
+  },
+  {
+    "product_id": 2271,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 417.69,
+    "title": "ultra livro umbrella"
+  },
+  {
+    "product_id": 2272,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 129.23,
+    "title": "premium mochila acme"
+  },
+  {
+    "product_id": 2273,
+    "category": "moda",
+    "brand": "acme",
+    "price": 203.93,
+    "title": "ultra monitor acme"
+  },
+  {
+    "product_id": 2274,
+    "category": "livros",
+    "brand": "initech",
+    "price": 391.77,
+    "title": "super livro initech"
+  },
+  {
+    "product_id": 2275,
+    "category": "moda",
+    "brand": "soylent",
+    "price": 105.01,
+    "title": "ultra monitor soylent"
+  },
+  {
+    "product_id": 2276,
+    "category": "livros",
+    "brand": "globex",
+    "price": 60.37,
+    "title": "ultra tenis globex"
+  },
+  {
+    "product_id": 2277,
+    "category": "livros",
+    "brand": "soylent",
+    "price": 84.91,
+    "title": "super panela soylent"
+  },
+  {
+    "product_id": 2278,
+    "category": "esporte",
+    "brand": "umbrella",
+    "price": 379.68,
+    "title": "premium cadeira umbrella"
+  },
+  {
+    "product_id": 2279,
+    "category": "moda",
+    "brand": "soylent",
+    "price": 168.37,
+    "title": "ultra panela soylent"
+  },
+  {
+    "product_id": 2280,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 239.77,
+    "title": "ultra camiseta acme"
+  },
+  {
+    "product_id": 2281,
+    "category": "moda",
+    "brand": "acme",
+    "price": 182.45,
+    "title": "super camiseta acme"
+  },
+  {
+    "product_id": 2282,
+    "category": "esporte",
+    "brand": "umbrella",
+    "price": 28.43,
+    "title": "ultra camiseta umbrella"
+  },
+  {
+    "product_id": 2283,
+    "category": "eletronicos",
+    "brand": "acme",
+    "price": 311.35,
+    "title": "premium mochila acme"
+  },
+  {
+    "product_id": 2284,
+    "category": "esporte",
+    "brand": "soylent",
+    "price": 281.62,
+    "title": "super cadeira soylent"
+  },
+  {
+    "product_id": 2285,
+    "category": "moda",
+    "brand": "globex",
+    "price": 167.55,
+    "title": "basico panela globex"
+  },
+  {
+    "product_id": 2286,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 60.72,
+    "title": "ultra livro umbrella"
+  },
+  {
+    "product_id": 2287,
+    "category": "moda",
+    "brand": "globex",
+    "price": 29.18,
+    "title": "basico cadeira globex"
+  },
+  {
+    "product_id": 2288,
+    "category": "moda",
+    "brand": "soylent",
+    "price": 308.8,
+    "title": "ultra monitor soylent"
+  },
+  {
+    "product_id": 2289,
+    "category": "casa",
+    "brand": "umbrella",
+    "price": 210.3,
+    "title": "ultra fone umbrella"
+  },
+  {
+    "product_id": 2290,
+    "category": "casa",
+    "brand": "acme",
+    "price": 171.55,
+    "title": "premium mochila acme"
+  },
+  {
+    "product_id": 2291,
+    "category": "casa",
+    "brand": "initech",
+    "price": 364.63,
+    "title": "premium panela initech"
+  },
+  {
+    "product_id": 2292,
+    "category": "casa",
+    "brand": "acme",
+    "price": 295.54,
+    "title": "mega monitor acme"
+  },
+  {
+    "product_id": 2293,
+    "category": "casa",
+    "brand": "umbrella",
+    "price": 73.19,
+    "title": "super camiseta umbrella"
+  },
+  {
+    "product_id": 2294,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 325.31,
+    "title": "ultra panela umbrella"
+  },
+  {
+    "product_id": 2295,
+    "category": "moda",
+    "brand": "acme",
+    "price": 326.55,
+    "title": "basico monitor acme"
+  },
+  {
+    "product_id": 2296,
+    "category": "eletronicos",
+    "brand": "initech",
+    "price": 161.34,
+    "title": "mega monitor initech"
+  },
+  {
+    "product_id": 2297,
+    "category": "esporte",
+    "brand": "globex",
+    "price": 121.01,
+    "title": "mega panela globex"
+  },
+  {
+    "product_id": 2298,
+    "category": "eletronicos",
+    "brand": "initech",
+    "price": 423.77,
+    "title": "super fone initech"
+  },
+  {
+    "product_id": 2299,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 74.21,
+    "title": "basico panela soylent"
+  },
+  {
+    "product_id": 2300,
+    "category": "livros",
+    "brand": "globex",
+    "price": 417.36,
+    "title": "premium panela globex"
+  },
+  {
+    "product_id": 2301,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 211.32,
+    "title": "mega cadeira acme"
+  },
+  {
+    "product_id": 2302,
+    "category": "moda",
+    "brand": "initech",
+    "price": 378.67,
+    "title": "basico tenis initech"
+  },
+  {
+    "product_id": 2303,
+    "category": "moda",
+    "brand": "globex",
+    "price": 161.64,
+    "title": "basico tenis globex"
+  },
+  {
+    "product_id": 2304,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 492.38,
+    "title": "basico camiseta soylent"
+  },
+  {
+    "product_id": 2305,
+    "category": "esporte",
+    "brand": "soylent",
+    "price": 268.46,
+    "title": "mega tenis soylent"
+  },
+  {
+    "product_id": 2306,
+    "category": "moda",
+    "brand": "globex",
+    "price": 437.77,
+    "title": "super cadeira globex"
+  },
+  {
+    "product_id": 2307,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 467.8,
+    "title": "premium livro soylent"
+  },
+  {
+    "product_id": 2308,
+    "category": "casa",
+    "brand": "acme",
+    "price": 383.93,
+    "title": "ultra cadeira acme"
+  },
+  {
+    "product_id": 2309,
+    "category": "moda",
+    "brand": "globex",
+    "price": 417.21,
+    "title": "super tenis globex"
+  },
+  {
+    "product_id": 2310,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 465.93,
+    "title": "basico fone initech"
+  },
+  {
+    "product_id": 2311,
+    "category": "esporte",
+    "brand": "soylent",
+    "price": 193.24,
+    "title": "basico livro soylent"
+  },
+  {
+    "product_id": 2312,
+    "category": "casa",
+    "brand": "globex",
+    "price": 23.81,
+    "title": "super monitor globex"
+  },
+  {
+    "product_id": 2313,
+    "category": "livros",
+    "brand": "globex",
+    "price": 28.77,
+    "title": "basico panela globex"
+  },
+  {
+    "product_id": 2314,
+    "category": "esporte",
+    "brand": "umbrella",
+    "price": 311.52,
+    "title": "super fone umbrella"
+  },
+  {
+    "product_id": 2315,
+    "category": "casa",
+    "brand": "globex",
+    "price": 419.13,
+    "title": "premium mochila globex"
+  },
+  {
+    "product_id": 2316,
+    "category": "eletronicos",
+    "brand": "initech",
+    "price": 126.44,
+    "title": "super fone initech"
+  },
+  {
+    "product_id": 2317,
+    "category": "livros",
+    "brand": "umbrella",
+    "price": 323.09,
+    "title": "premium cadeira umbrella"
+  },
+  {
+    "product_id": 2318,
+    "category": "eletronicos",
+    "brand": "acme",
+    "price": 419.98,
+    "title": "basico fone acme"
+  },
+  {
+    "product_id": 2319,
+    "category": "moda",
+    "brand": "soylent",
+    "price": 128.55,
+    "title": "mega camiseta soylent"
+  },
+  {
+    "product_id": 2320,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 311.26,
+    "title": "mega mochila acme"
+  },
+  {
+    "product_id": 2321,
+    "category": "livros",
+    "brand": "acme",
+    "price": 266.51,
+    "title": "ultra livro acme"
+  },
+  {
+    "product_id": 2322,
+    "category": "moda",
+    "brand": "soylent",
+    "price": 258.59,
+    "title": "premium fone soylent"
+  },
+  {
+    "product_id": 2323,
+    "category": "esporte",
+    "brand": "umbrella",
+    "price": 31.33,
+    "title": "basico monitor umbrella"
+  },
+  {
+    "product_id": 2324,
+    "category": "casa",
+    "brand": "acme",
+    "price": 184.98,
+    "title": "super monitor acme"
+  },
+  {
+    "product_id": 2325,
+    "category": "livros",
+    "brand": "acme",
+    "price": 388.04,
+    "title": "ultra panela acme"
+  },
+  {
+    "product_id": 2326,
+    "category": "eletronicos",
+    "brand": "initech",
+    "price": 277.55,
+    "title": "mega cadeira initech"
+  },
+  {
+    "product_id": 2327,
+    "category": "esporte",
+    "brand": "globex",
+    "price": 407.63,
+    "title": "super cadeira globex"
+  },
+  {
+    "product_id": 2328,
+    "category": "eletronicos",
+    "brand": "initech",
+    "price": 108.78,
+    "title": "mega fone initech"
+  },
+  {
+    "product_id": 2329,
+    "category": "casa",
+    "brand": "initech",
+    "price": 262.54,
+    "title": "premium cadeira initech"
+  },
+  {
+    "product_id": 2330,
+    "category": "casa",
+    "brand": "acme",
+    "price": 379.11,
+    "title": "mega camiseta acme"
+  },
+  {
+    "product_id": 2331,
+    "category": "casa",
+    "brand": "acme",
+    "price": 434.24,
+    "title": "ultra camiseta acme"
+  },
+  {
+    "product_id": 2332,
+    "category": "eletronicos",
+    "brand": "initech",
+    "price": 224.11,
+    "title": "basico cadeira initech"
+  },
+  {
+    "product_id": 2333,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 487.12,
+    "title": "basico cadeira initech"
+  },
+  {
+    "product_id": 2334,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 140.69,
+    "title": "super mochila soylent"
+  },
+  {
+    "product_id": 2335,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 305.2,
+    "title": "mega camiseta umbrella"
+  },
+  {
+    "product_id": 2336,
+    "category": "casa",
+    "brand": "acme",
+    "price": 49.23,
+    "title": "ultra camiseta acme"
+  },
+  {
+    "product_id": 2337,
+    "category": "esporte",
+    "brand": "soylent",
+    "price": 361.65,
+    "title": "mega cadeira soylent"
+  },
+  {
+    "product_id": 2338,
+    "category": "casa",
+    "brand": "umbrella",
+    "price": 30.75,
+    "title": "ultra mochila umbrella"
+  },
+  {
+    "product_id": 2339,
+    "category": "casa",
+    "brand": "acme",
+    "price": 46.77,
+    "title": "basico monitor acme"
+  },
+  {
+    "product_id": 2340,
+    "category": "moda",
+    "brand": "globex",
+    "price": 476.87,
+    "title": "mega cadeira globex"
+  },
+  {
+    "product_id": 2341,
+    "category": "eletronicos",
+    "brand": "globex",
+    "price": 42.94,
+    "title": "ultra monitor globex"
+  },
+  {
+    "product_id": 2342,
+    "category": "esporte",
+    "brand": "soylent",
+    "price": 25.87,
+    "title": "mega cadeira soylent"
+  },
+  {
+    "product_id": 2343,
+    "category": "casa",
+    "brand": "initech",
+    "price": 227.53,
+    "title": "super panela initech"
+  },
+  {
+    "product_id": 2344,
+    "category": "moda",
+    "brand": "initech",
+    "price": 205.04,
+    "title": "ultra tenis initech"
+  },
+  {
+    "product_id": 2345,
+    "category": "eletronicos",
+    "brand": "acme",
+    "price": 370.48,
+    "title": "basico mochila acme"
+  },
+  {
+    "product_id": 2346,
+    "category": "moda",
+    "brand": "acme",
+    "price": 138.27,
+    "title": "ultra cadeira acme"
+  },
+  {
+    "product_id": 2347,
+    "category": "livros",
+    "brand": "soylent",
+    "price": 149.93,
+    "title": "basico tenis soylent"
+  },
+  {
+    "product_id": 2348,
+    "category": "eletronicos",
+    "brand": "globex",
+    "price": 427.88,
+    "title": "basico panela globex"
+  },
+  {
+    "product_id": 2349,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 407.15,
+    "title": "ultra monitor acme"
+  },
+  {
+    "product_id": 2350,
+    "category": "eletronicos",
+    "brand": "soylent",
+    "price": 275.66,
+    "title": "ultra panela soylent"
+  },
+  {
+    "product_id": 2351,
+    "category": "livros",
+    "brand": "initech",
+    "price": 259.29,
+    "title": "super tenis initech"
+  },
+  {
+    "product_id": 2352,
+    "category": "livros",
+    "brand": "globex",
+    "price": 397.28,
+    "title": "super monitor globex"
+  },
+  {
+    "product_id": 2353,
+    "category": "moda",
+    "brand": "soylent",
+    "price": 190.77,
+    "title": "premium panela soylent"
+  },
+  {
+    "product_id": 2354,
+    "category": "moda",
+    "brand": "acme",
+    "price": 42.22,
+    "title": "basico cadeira acme"
+  },
+  {
+    "product_id": 2355,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 386.89,
+    "title": "premium livro umbrella"
+  },
+  {
+    "product_id": 2356,
+    "category": "livros",
+    "brand": "initech",
+    "price": 324.75,
+    "title": "basico cadeira initech"
+  },
+  {
+    "product_id": 2357,
+    "category": "moda",
+    "brand": "initech",
+    "price": 72.88,
+    "title": "premium panela initech"
+  },
+  {
+    "product_id": 2358,
+    "category": "livros",
+    "brand": "umbrella",
+    "price": 256.4,
+    "title": "super livro umbrella"
+  },
+  {
+    "product_id": 2359,
+    "category": "moda",
+    "brand": "globex",
+    "price": 159.02,
+    "title": "mega monitor globex"
+  },
+  {
+    "product_id": 2360,
+    "category": "livros",
+    "brand": "initech",
+    "price": 474.27,
+    "title": "premium camiseta initech"
+  },
+  {
+    "product_id": 2361,
+    "category": "eletronicos",
+    "brand": "initech",
+    "price": 106.19,
+    "title": "premium camiseta initech"
+  },
+  {
+    "product_id": 2362,
+    "category": "livros",
+    "brand": "initech",
+    "price": 311.07,
+    "title": "super panela initech"
+  },
+  {
+    "product_id": 2363,
+    "category": "moda",
+    "brand": "soylent",
+    "price": 85.56,
+    "title": "premium monitor soylent"
+  },
+  {
+    "product_id": 2364,
+    "category": "moda",
+    "brand": "acme",
+    "price": 414.37,
+    "title": "super livro acme"
+  },
+  {
+    "product_id": 2365,
+    "category": "eletronicos",
+    "brand": "soylent",
+    "price": 139.68,
+    "title": "mega mochila soylent"
+  },
+  {
+    "product_id": 2366,
+    "category": "moda",
+    "brand": "acme",
+    "price": 254.04,
+    "title": "premium camiseta acme"
+  },
+  {
+    "product_id": 2367,
+    "category": "casa",
+    "brand": "umbrella",
+    "price": 129.99,
+    "title": "basico camiseta umbrella"
+  },
+  {
+    "product_id": 2368,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 347.42,
+    "title": "mega cadeira acme"
+  },
+  {
+    "product_id": 2369,
+    "category": "esporte",
+    "brand": "umbrella",
+    "price": 237.58,
+    "title": "ultra panela umbrella"
+  },
+  {
+    "product_id": 2370,
+    "category": "casa",
+    "brand": "initech",
+    "price": 369.76,
+    "title": "ultra mochila initech"
+  },
+  {
+    "product_id": 2371,
+    "category": "livros",
+    "brand": "initech",
+    "price": 262.34,
+    "title": "super monitor initech"
+  },
+  {
+    "product_id": 2372,
+    "category": "livros",
+    "brand": "umbrella",
+    "price": 70.04,
+    "title": "basico tenis umbrella"
+  },
+  {
+    "product_id": 2373,
+    "category": "livros",
+    "brand": "acme",
+    "price": 34.8,
+    "title": "basico mochila acme"
+  },
+  {
+    "product_id": 2374,
+    "category": "livros",
+    "brand": "globex",
+    "price": 408.6,
+    "title": "premium monitor globex"
+  },
+  {
+    "product_id": 2375,
+    "category": "livros",
+    "brand": "globex",
+    "price": 254.15,
+    "title": "premium cadeira globex"
+  },
+  {
+    "product_id": 2376,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 253.71,
+    "title": "super mochila initech"
+  },
+  {
+    "product_id": 2377,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 483.68,
+    "title": "mega monitor umbrella"
+  },
+  {
+    "product_id": 2378,
+    "category": "eletronicos",
+    "brand": "acme",
+    "price": 147.86,
+    "title": "premium cadeira acme"
+  },
+  {
+    "product_id": 2379,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 14.01,
+    "title": "super mochila soylent"
+  },
+  {
+    "product_id": 2380,
+    "category": "livros",
+    "brand": "initech",
+    "price": 366.48,
+    "title": "basico monitor initech"
+  },
+  {
+    "product_id": 2381,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 35.07,
+    "title": "premium tenis umbrella"
+  },
+  {
+    "product_id": 2382,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 151.41,
+    "title": "basico cadeira soylent"
+  },
+  {
+    "product_id": 2383,
+    "category": "moda",
+    "brand": "initech",
+    "price": 414.4,
+    "title": "premium livro initech"
+  },
+  {
+    "product_id": 2384,
+    "category": "livros",
+    "brand": "acme",
+    "price": 203.01,
+    "title": "ultra monitor acme"
+  },
+  {
+    "product_id": 2385,
+    "category": "livros",
+    "brand": "globex",
+    "price": 305.21,
+    "title": "basico fone globex"
+  },
+  {
+    "product_id": 2386,
+    "category": "eletronicos",
+    "brand": "acme",
+    "price": 77.15,
+    "title": "ultra cadeira acme"
+  },
+  {
+    "product_id": 2387,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 82.98,
+    "title": "premium panela umbrella"
+  },
+  {
+    "product_id": 2388,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 166.08,
+    "title": "basico camiseta soylent"
+  },
+  {
+    "product_id": 2389,
+    "category": "moda",
+    "brand": "initech",
+    "price": 258.58,
+    "title": "premium cadeira initech"
+  },
+  {
+    "product_id": 2390,
+    "category": "moda",
+    "brand": "initech",
+    "price": 242.7,
+    "title": "super monitor initech"
+  },
+  {
+    "product_id": 2391,
+    "category": "casa",
+    "brand": "acme",
+    "price": 490.15,
+    "title": "premium camiseta acme"
+  },
+  {
+    "product_id": 2392,
+    "category": "eletronicos",
+    "brand": "soylent",
+    "price": 242.55,
+    "title": "premium tenis soylent"
+  },
+  {
+    "product_id": 2393,
+    "category": "eletronicos",
+    "brand": "soylent",
+    "price": 245.42,
+    "title": "premium mochila soylent"
+  },
+  {
+    "product_id": 2394,
+    "category": "livros",
+    "brand": "globex",
+    "price": 25.47,
+    "title": "super tenis globex"
+  },
+  {
+    "product_id": 2395,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 163.71,
+    "title": "mega mochila umbrella"
+  },
+  {
+    "product_id": 2396,
+    "category": "livros",
+    "brand": "umbrella",
+    "price": 255.89,
+    "title": "premium cadeira umbrella"
+  },
+  {
+    "product_id": 2397,
+    "category": "eletronicos",
+    "brand": "globex",
+    "price": 264.15,
+    "title": "premium monitor globex"
+  },
+  {
+    "product_id": 2398,
+    "category": "esporte",
+    "brand": "soylent",
+    "price": 194.64,
+    "title": "mega cadeira soylent"
+  },
+  {
+    "product_id": 2399,
+    "category": "moda",
+    "brand": "initech",
+    "price": 277.67,
+    "title": "ultra cadeira initech"
+  },
+  {
+    "product_id": 2400,
+    "category": "livros",
+    "brand": "globex",
+    "price": 146.71,
+    "title": "ultra tenis globex"
+  },
+  {
+    "product_id": 2401,
+    "category": "casa",
+    "brand": "initech",
+    "price": 355.4,
+    "title": "basico monitor initech"
+  },
+  {
+    "product_id": 2402,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 284.64,
+    "title": "ultra camiseta initech"
+  },
+  {
+    "product_id": 2403,
+    "category": "eletronicos",
+    "brand": "soylent",
+    "price": 341.54,
+    "title": "basico mochila soylent"
+  },
+  {
+    "product_id": 2404,
+    "category": "casa",
+    "brand": "globex",
+    "price": 152.32,
+    "title": "ultra livro globex"
+  },
+  {
+    "product_id": 2405,
+    "category": "casa",
+    "brand": "umbrella",
+    "price": 331.43,
+    "title": "basico tenis umbrella"
+  },
+  {
+    "product_id": 2406,
+    "category": "livros",
+    "brand": "soylent",
+    "price": 142.86,
+    "title": "premium camiseta soylent"
+  },
+  {
+    "product_id": 2407,
+    "category": "livros",
+    "brand": "acme",
+    "price": 311.68,
+    "title": "premium tenis acme"
+  },
+  {
+    "product_id": 2408,
+    "category": "livros",
+    "brand": "acme",
+    "price": 338.22,
+    "title": "premium tenis acme"
+  },
+  {
+    "product_id": 2409,
+    "category": "livros",
+    "brand": "acme",
+    "price": 59.1,
+    "title": "ultra cadeira acme"
+  },
+  {
+    "product_id": 2410,
+    "category": "eletronicos",
+    "brand": "globex",
+    "price": 12.54,
+    "title": "premium panela globex"
+  },
+  {
+    "product_id": 2411,
+    "category": "esporte",
+    "brand": "umbrella",
+    "price": 243.95,
+    "title": "mega camiseta umbrella"
+  },
+  {
+    "product_id": 2412,
+    "category": "casa",
+    "brand": "initech",
+    "price": 326.49,
+    "title": "super tenis initech"
+  },
+  {
+    "product_id": 2413,
+    "category": "moda",
+    "brand": "acme",
+    "price": 457.48,
+    "title": "mega mochila acme"
+  },
+  {
+    "product_id": 2414,
+    "category": "livros",
+    "brand": "acme",
+    "price": 498.61,
+    "title": "basico cadeira acme"
+  },
+  {
+    "product_id": 2415,
+    "category": "livros",
+    "brand": "initech",
+    "price": 439.6,
+    "title": "super camiseta initech"
+  },
+  {
+    "product_id": 2416,
+    "category": "moda",
+    "brand": "soylent",
+    "price": 62.58,
+    "title": "ultra camiseta soylent"
+  },
+  {
+    "product_id": 2417,
+    "category": "esporte",
+    "brand": "soylent",
+    "price": 266.92,
+    "title": "mega cadeira soylent"
+  },
+  {
+    "product_id": 2418,
+    "category": "casa",
+    "brand": "globex",
+    "price": 406.32,
+    "title": "ultra panela globex"
+  },
+  {
+    "product_id": 2419,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 362.11,
+    "title": "super monitor initech"
+  },
+  {
+    "product_id": 2420,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 340.46,
+    "title": "mega panela soylent"
+  },
+  {
+    "product_id": 2421,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 415.23,
+    "title": "premium monitor umbrella"
+  },
+  {
+    "product_id": 2422,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 337.94,
+    "title": "mega panela umbrella"
+  },
+  {
+    "product_id": 2423,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 468.55,
+    "title": "super camiseta initech"
+  },
+  {
+    "product_id": 2424,
+    "category": "esporte",
+    "brand": "globex",
+    "price": 228.9,
+    "title": "ultra monitor globex"
+  },
+  {
+    "product_id": 2425,
+    "category": "casa",
+    "brand": "soylent",
+    "price": 364.21,
+    "title": "super camiseta soylent"
+  },
+  {
+    "product_id": 2426,
+    "category": "casa",
+    "brand": "globex",
+    "price": 40.44,
+    "title": "super cadeira globex"
+  },
+  {
+    "product_id": 2427,
+    "category": "casa",
+    "brand": "globex",
+    "price": 208.65,
+    "title": "premium camiseta globex"
+  },
+  {
+    "product_id": 2428,
+    "category": "eletronicos",
+    "brand": "initech",
+    "price": 190.1,
+    "title": "mega tenis initech"
+  },
+  {
+    "product_id": 2429,
+    "category": "livros",
+    "brand": "umbrella",
+    "price": 85.06,
+    "title": "premium monitor umbrella"
+  },
+  {
+    "product_id": 2430,
+    "category": "esporte",
+    "brand": "soylent",
+    "price": 457.27,
+    "title": "premium tenis soylent"
+  },
+  {
+    "product_id": 2431,
+    "category": "livros",
+    "brand": "soylent",
+    "price": 437.84,
+    "title": "super cadeira soylent"
+  },
+  {
+    "product_id": 2432,
+    "category": "moda",
+    "brand": "initech",
+    "price": 48.27,
+    "title": "premium livro initech"
+  },
+  {
+    "product_id": 2433,
+    "category": "eletronicos",
+    "brand": "soylent",
+    "price": 452.42,
+    "title": "mega panela soylent"
+  },
+  {
+    "product_id": 2434,
+    "category": "livros",
+    "brand": "initech",
+    "price": 428.7,
+    "title": "basico livro initech"
+  },
+  {
+    "product_id": 2435,
+    "category": "livros",
+    "brand": "soylent",
+    "price": 249.53,
+    "title": "premium cadeira soylent"
+  },
+  {
+    "product_id": 2436,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 74.65,
+    "title": "basico cadeira umbrella"
+  },
+  {
+    "product_id": 2437,
+    "category": "moda",
+    "brand": "acme",
+    "price": 283.81,
+    "title": "ultra fone acme"
+  },
+  {
+    "product_id": 2438,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 410.06,
+    "title": "mega livro initech"
+  },
+  {
+    "product_id": 2439,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 178.82,
+    "title": "super fone umbrella"
+  },
+  {
+    "product_id": 2440,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 25.55,
+    "title": "basico panela umbrella"
+  },
+  {
+    "product_id": 2441,
+    "category": "livros",
+    "brand": "umbrella",
+    "price": 193.49,
+    "title": "basico cadeira umbrella"
+  },
+  {
+    "product_id": 2442,
+    "category": "esporte",
+    "brand": "umbrella",
+    "price": 49.32,
+    "title": "premium panela umbrella"
+  },
+  {
+    "product_id": 2443,
+    "category": "casa",
+    "brand": "acme",
+    "price": 97.45,
+    "title": "premium mochila acme"
+  },
+  {
+    "product_id": 2444,
+    "category": "moda",
+    "brand": "globex",
+    "price": 366.65,
+    "title": "mega fone globex"
+  },
+  {
+    "product_id": 2445,
+    "category": "eletronicos",
+    "brand": "initech",
+    "price": 236.87,
+    "title": "premium mochila initech"
+  },
+  {
+    "product_id": 2446,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 413.45,
+    "title": "mega cadeira umbrella"
+  },
+  {
+    "product_id": 2447,
+    "category": "casa",
+    "brand": "globex",
+    "price": 145.07,
+    "title": "super fone globex"
+  },
+  {
+    "product_id": 2448,
+    "category": "esporte",
+    "brand": "soylent",
+    "price": 385.37,
+    "title": "super tenis soylent"
+  },
+  {
+    "product_id": 2449,
+    "category": "livros",
+    "brand": "acme",
+    "price": 59.44,
+    "title": "super cadeira acme"
+  },
+  {
+    "product_id": 2450,
+    "category": "moda",
+    "brand": "acme",
+    "price": 129.92,
+    "title": "super mochila acme"
+  },
+  {
+    "product_id": 2451,
+    "category": "esporte",
+    "brand": "globex",
+    "price": 274.48,
+    "title": "super panela globex"
+  },
+  {
+    "product_id": 2452,
+    "category": "moda",
+    "brand": "initech",
+    "price": 124.74,
+    "title": "premium monitor initech"
+  },
+  {
+    "product_id": 2453,
+    "category": "moda",
+    "brand": "soylent",
+    "price": 388.54,
+    "title": "ultra tenis soylent"
+  },
+  {
+    "product_id": 2454,
+    "category": "casa",
+    "brand": "globex",
+    "price": 492.99,
+    "title": "premium tenis globex"
+  },
+  {
+    "product_id": 2455,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 144.83,
+    "title": "premium panela initech"
+  },
+  {
+    "product_id": 2456,
+    "category": "esporte",
+    "brand": "soylent",
+    "price": 252.85,
+    "title": "ultra mochila soylent"
+  },
+  {
+    "product_id": 2457,
+    "category": "moda",
+    "brand": "initech",
+    "price": 351.19,
+    "title": "basico panela initech"
+  },
+  {
+    "product_id": 2458,
+    "category": "casa",
+    "brand": "umbrella",
+    "price": 100.1,
+    "title": "premium cadeira umbrella"
+  },
+  {
+    "product_id": 2459,
+    "category": "livros",
+    "brand": "globex",
+    "price": 157.36,
+    "title": "mega cadeira globex"
+  },
+  {
+    "product_id": 2460,
+    "category": "eletronicos",
+    "brand": "soylent",
+    "price": 212.21,
+    "title": "basico panela soylent"
+  },
+  {
+    "product_id": 2461,
+    "category": "esporte",
+    "brand": "globex",
+    "price": 134.95,
+    "title": "ultra livro globex"
+  },
+  {
+    "product_id": 2462,
+    "category": "esporte",
+    "brand": "initech",
+    "price": 55.31,
+    "title": "mega fone initech"
+  },
+  {
+    "product_id": 2463,
+    "category": "casa",
+    "brand": "umbrella",
+    "price": 340.1,
+    "title": "premium fone umbrella"
+  },
+  {
+    "product_id": 2464,
+    "category": "eletronicos",
+    "brand": "globex",
+    "price": 404.28,
+    "title": "premium tenis globex"
+  },
+  {
+    "product_id": 2465,
+    "category": "esporte",
+    "brand": "globex",
+    "price": 436.04,
+    "title": "ultra camiseta globex"
+  },
+  {
+    "product_id": 2466,
+    "category": "eletronicos",
+    "brand": "globex",
+    "price": 469.21,
+    "title": "super cadeira globex"
+  },
+  {
+    "product_id": 2467,
+    "category": "livros",
+    "brand": "soylent",
+    "price": 354.85,
+    "title": "basico tenis soylent"
+  },
+  {
+    "product_id": 2468,
+    "category": "moda",
+    "brand": "initech",
+    "price": 390.0,
+    "title": "basico cadeira initech"
+  },
+  {
+    "product_id": 2469,
+    "category": "moda",
+    "brand": "initech",
+    "price": 161.13,
+    "title": "ultra cadeira initech"
+  },
+  {
+    "product_id": 2470,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 403.38,
+    "title": "basico monitor acme"
+  },
+  {
+    "product_id": 2471,
+    "category": "livros",
+    "brand": "initech",
+    "price": 163.33,
+    "title": "super tenis initech"
+  },
+  {
+    "product_id": 2472,
+    "category": "livros",
+    "brand": "acme",
+    "price": 137.78,
+    "title": "premium mochila acme"
+  },
+  {
+    "product_id": 2473,
+    "category": "casa",
+    "brand": "globex",
+    "price": 106.13,
+    "title": "mega mochila globex"
+  },
+  {
+    "product_id": 2474,
+    "category": "moda",
+    "brand": "globex",
+    "price": 254.66,
+    "title": "ultra camiseta globex"
+  },
+  {
+    "product_id": 2475,
+    "category": "esporte",
+    "brand": "umbrella",
+    "price": 235.81,
+    "title": "ultra panela umbrella"
+  },
+  {
+    "product_id": 2476,
+    "category": "livros",
+    "brand": "soylent",
+    "price": 249.27,
+    "title": "premium fone soylent"
+  },
+  {
+    "product_id": 2477,
+    "category": "moda",
+    "brand": "acme",
+    "price": 421.14,
+    "title": "super fone acme"
+  },
+  {
+    "product_id": 2478,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 77.37,
+    "title": "mega livro umbrella"
+  },
+  {
+    "product_id": 2479,
+    "category": "livros",
+    "brand": "acme",
+    "price": 117.17,
+    "title": "basico monitor acme"
+  },
+  {
+    "product_id": 2480,
+    "category": "eletronicos",
+    "brand": "soylent",
+    "price": 322.49,
+    "title": "premium cadeira soylent"
+  },
+  {
+    "product_id": 2481,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 13.24,
+    "title": "premium mochila acme"
+  },
+  {
+    "product_id": 2482,
+    "category": "eletronicos",
+    "brand": "acme",
+    "price": 269.41,
+    "title": "ultra camiseta acme"
+  },
+  {
+    "product_id": 2483,
+    "category": "eletronicos",
+    "brand": "soylent",
+    "price": 408.45,
+    "title": "basico panela soylent"
+  },
+  {
+    "product_id": 2484,
+    "category": "eletronicos",
+    "brand": "acme",
+    "price": 266.95,
+    "title": "mega tenis acme"
+  },
+  {
+    "product_id": 2485,
+    "category": "moda",
+    "brand": "soylent",
+    "price": 133.68,
+    "title": "ultra camiseta soylent"
+  },
+  {
+    "product_id": 2486,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 192.8,
+    "title": "basico cadeira acme"
+  },
+  {
+    "product_id": 2487,
+    "category": "moda",
+    "brand": "globex",
+    "price": 495.21,
+    "title": "mega camiseta globex"
+  },
+  {
+    "product_id": 2488,
+    "category": "eletronicos",
+    "brand": "acme",
+    "price": 55.82,
+    "title": "basico mochila acme"
+  },
+  {
+    "product_id": 2489,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 37.5,
+    "title": "super panela umbrella"
+  },
+  {
+    "product_id": 2490,
+    "category": "eletronicos",
+    "brand": "umbrella",
+    "price": 424.21,
+    "title": "ultra livro umbrella"
+  },
+  {
+    "product_id": 2491,
+    "category": "moda",
+    "brand": "acme",
+    "price": 122.59,
+    "title": "premium cadeira acme"
+  },
+  {
+    "product_id": 2492,
+    "category": "casa",
+    "brand": "acme",
+    "price": 462.84,
+    "title": "ultra fone acme"
+  },
+  {
+    "product_id": 2493,
+    "category": "livros",
+    "brand": "initech",
+    "price": 17.67,
+    "title": "mega panela initech"
+  },
+  {
+    "product_id": 2494,
+    "category": "esporte",
+    "brand": "acme",
+    "price": 156.65,
+    "title": "premium tenis acme"
+  },
+  {
+    "product_id": 2495,
+    "category": "moda",
+    "brand": "umbrella",
+    "price": 341.75,
+    "title": "premium monitor umbrella"
+  },
+  {
+    "product_id": 2496,
+    "category": "esporte",
+    "brand": "globex",
+    "price": 397.34,
+    "title": "super monitor globex"
+  },
+  {
+    "product_id": 2497,
+    "category": "eletronicos",
+    "brand": "acme",
+    "price": 224.17,
+    "title": "super monitor acme"
+  },
+  {
+    "product_id": 2498,
+    "category": "moda",
+    "brand": "soylent",
+    "price": 477.88,
+    "title": "basico monitor soylent"
+  },
+  {
+    "product_id": 2499,
+    "category": "eletronicos",
+    "brand": "initech",
+    "price": 393.94,
+    "title": "basico cadeira initech"
+  }
+]

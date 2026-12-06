@@ -1,0 +1,11 @@
+{"event_id": "evt-000000000000", "user_id": 1014, "product_id": 2182, "event_type": "view", "price": 356.65, "ts": 1704067200}
+{"event_id": "evt-000000000001", "user_id": 1011, "product_id": 2348, "event_type": "view", "price": 417.62, "ts": 1704067260}
+{"event_id": "evt-000000000002", "user_id": 1049, "product_id": 2316, "event_type": "view", "price": 120.03, "ts": 1704067320}
+{"event_id": "teste_1_nulo", "user_id": null, "product_id": 2000, "event_type": "view", "price": 50.0, "ts": 1700000001}
+{"event_id": "teste_2_tipo", "user_id": 10, "product_id": 2000, "event_type": "view", "price": "abc", "ts": 1700000002}
+{"event_id": "teste_3_dominio", "user_id": 10, "product_id": 2000, "event_type": "click", "price": 50.0, "ts": 1700000003}
+{"event_id": "teste_4_preco", "user_id": 10, "product_id": 2000, "event_type": "purchase", "price": -15.0, "ts": 1700000004}
+{"event_id": "teste_5_dois_erros", "user_id": 10, "product_id": 2000, "event_type": "click", "price": -15.0, "ts": 1700000005}
+{"event_id": "teste_6_dup", "user_id": 10, "product_id": 2000, "event_type": "view", "price": 50.0, "ts": 1700000010}
+{"event_id": "teste_6_dup", "user_id": 10, "product_id": 2000, "event_type": "view", "price": 50.0, "ts": 1700000020}
+{"event_id": "teste_7_fk", "user_id": 10, "product_id": 999999, "event_type": "purchase", "price": 100.0, "ts": 1700000006}
