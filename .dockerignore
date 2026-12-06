@@ -33,4 +33,4 @@ __pycache__
 # --- Estado do Terraform ---
 .terraform
 *.tfstate
-*.tfstate.*
+*.tfstate.*saida/
