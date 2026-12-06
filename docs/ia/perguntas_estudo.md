@@ -85,3 +85,24 @@
 14. Git
 - Quando usar git commit --amend: É seguro quando o último commit ainda não foi enviado para o GitHub ou compartilhado com outras pessoas. Ele permite corrigir a mensagem ou adicionar arquivos que ficaram de fora. Se o commit já foi enviado, é melhor evitar porque o identificador muda e isso pode causar problemas no histórico.
 - Por que fazer um commit por estágio: Porque fica mais fácil acompanhar o que foi feito em cada parte da prova. Se aparecer um erro, conseguimos identificar qual estágio teve problema e voltar para uma versão anterior sem precisar desfazer o projeto inteiro.
+1. Por que usar try, except ImportError e argparse?
+- Local: não temos a biblioteca awsglue. Então o código usa argparse para ler os parâmetros.
+- AWS Glue: a biblioteca já existe. Então o código usa getResolvedOptions para ler os parâmetros do Job.
+Resumindo: o mesmo código funciona localmente e na AWS.
+2. Por que ler tudo como StringType?
+Porque assim conseguimos conferir os valores antes de transformar em números.
+
+Exemplo:
+- Valor vazio: pode ser campo_nulo.
+- Valor "abc" em um campo numérico: pode ser tipo_invalido.
+Se o Spark converter direto, os dois podem virar null, dificultando identificar o erro original.
+
+Resumindo: primeiro lemos o valor original, depois validamos e convertemos.
+3. Por que usar multiline = true nos produtos?
+Porque o arquivo products.json tem vários objetos dentro de um único array, que pode ocupar várias linhas.
+
+Já o events.jsonl tem um objeto JSON por linha.
+
+Resumindo:
+- products.json: precisa de multiline = true.
+- events.jsonl: não precisa, porque cada linha já contém um registro completo.
