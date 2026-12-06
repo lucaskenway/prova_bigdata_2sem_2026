@@ -268,60 +268,74 @@ def gerar_camada_gold(
         df_enriquecido.groupBy("category")
         .agg(
             F.sum(F.when(F.col("event_type") == "view", 1).otherwise(0)).alias("views"),
-F.sum(F.when(F.col("event_type") == "add_to_cart", 1).otherwise(0)).alias("add_to_cart"),
-F.sum(F.when(F.col("event_type") == "purchase", 1).otherwise(0)).alias("purchases"),
-)
-.withColumn(
-"taxa_conversao",
-F.when(F.col("views") > 0, F.round(F.col("purchases") / F.col("views"), 4)).otherwise(0.0),
-)
-.orderBy(F.col("purchases").desc(), F.col("category").asc())
-)
-return df_receita, df_funil
+            F.sum(F.when(F.col("event_type") == "add_to_cart", 1).otherwise(0)).alias("add_to_cart"),
+            F.sum(F.when(F.col("event_type") == "purchase", 1).otherwise(0)).alias("purchases"),
+        )
+        .withColumn(
+            "taxa_conversao",
+            F.when(F.col("views") > 0, F.round(F.col("purchases") / F.col("views"), 4)).otherwise(0.0),
+        )
+        .orderBy(F.col("purchases").desc(), F.col("category").asc())
+    )
+
+    return df_receita, df_funil
+
+
 def main():
-caminhos = ler_parametros()
-spark = (
-SparkSession.builder
-.appName("MercadoFacilETL")
-.config("spark.ui.enabled", "false")
-.getOrCreate()
-)
-spark.sparkContext.setLogLevel("ERROR")
-try:
-df_products_raw, df_events_raw = ler_raw(spark, caminhos["input"])
-total_prod_raw = df_products_raw.count()
-total_ev_raw = df_events_raw.count()
-# Etapa A: Produtos
-df_products_silver, df_products_quarentena = processar_products_silver(df_products_raw)
-df_products_silver.cache()
-total_prod_silver = df_products_silver.count()
-total_prod_quar = df_products_quarentena.count()
-assert total_prod_raw == total_prod_silver + total_prod_quar, (
-f"Auditoria products falhou: {total_prod_raw} != {total_prod_silver} + {total_prod_quar}"
-)
-# Etapa B: Eventos
-df_events_silver, df_events_quarentena = processar_events_silver(
-df_events_raw, df_products_silver
-)
-df_events_silver.cache()
-total_ev_silver = df_events_silver.count()
-total_ev_quar = df_events_quarentena.count()
-assert total_ev_raw == total_ev_silver + total_ev_quar, (
-f"Auditoria events falhou: {total_ev_raw} != {total_ev_silver} + {total_ev_quar}"
-)
-# Etapa C: Gold
-df_receita, df_funil = gerar_camada_gold(df_events_silver, df_products_silver)
-# Escrita das camadas (Silver e Gold em Parquet; Quarentena em Parquet)
-df_products_silver.write.mode("overwrite").parquet(f"{caminhos['silver']}/products")
-df_events_silver.write.mode("overwrite").parquet(f"{caminhos['silver']}/events")
-df_products_quarentena.write.mode("overwrite").parquet(f"{caminhos['quarentena']}/products")
-df_events_quarentena.write.mode("overwrite").parquet(f"{caminhos['quarentena']}/events")
-df_receita.write.mode("overwrite").parquet(f"{caminhos['gold']}/receita_por_categoria")
-df_funil.write.mode("overwrite").parquet(f"{caminhos['gold']}/funil_conversao_categoria")
-print("=== AUDITORIA CONCLUÍDA COM SUCESSO ===")
-print(f"Products -> Raw: {total_prod_raw} | Silver: {total_prod_silver} | Quarentena: {total_prod_quar}")
-print(f"Events   -> Raw: {total_ev_raw} | Silver: {total_ev_silver} | Quarentena: {total_ev_quar}")
-finally:
-spark.stop()
-if name == "main":
-main()
+    caminhos = ler_parametros()
+
+    spark = (
+        SparkSession.builder
+        .appName("MercadoFacilETL")
+        .config("spark.ui.enabled", "false")
+        .getOrCreate()
+    )
+    spark.sparkContext.setLogLevel("ERROR")
+
+    try:
+        df_products_raw, df_events_raw = ler_raw(spark, caminhos["input"])
+
+        total_prod_raw = df_products_raw.count()
+        total_ev_raw = df_events_raw.count()
+
+        df_products_silver, df_products_quarentena = processar_products_silver(df_products_raw)
+        df_products_silver.cache()
+
+        total_prod_silver = df_products_silver.count()
+        total_prod_quar = df_products_quarentena.count()
+        assert total_prod_raw == total_prod_silver + total_prod_quar, (
+            f"Auditoria products falhou: {total_prod_raw} != {total_prod_silver} + {total_prod_quar}"
+        )
+
+        df_events_silver, df_events_quarentena = processar_events_silver(
+            df_events_raw, df_products_silver
+        )
+        df_events_silver.cache()
+
+        total_ev_silver = df_events_silver.count()
+        total_ev_quar = df_events_quarentena.count()
+        assert total_ev_raw == total_ev_silver + total_ev_quar, (
+            f"Auditoria events falhou: {total_ev_raw} != {total_ev_silver} + {total_ev_quar}"
+        )
+
+        df_receita, df_funil = gerar_camada_gold(df_events_silver, df_products_silver)
+
+        df_products_silver.write.mode("overwrite").parquet(f"{caminhos['silver']}/products")
+        df_events_silver.write.mode("overwrite").parquet(f"{caminhos['silver']}/events")
+
+        df_products_quarentena.write.mode("overwrite").parquet(f"{caminhos['quarentena']}/products")
+        df_events_quarentena.write.mode("overwrite").parquet(f"{caminhos['quarentena']}/events")
+
+        df_receita.write.mode("overwrite").parquet(f"{caminhos['gold']}/receita_por_categoria")
+        df_funil.write.mode("overwrite").parquet(f"{caminhos['gold']}/funil_conversao_categoria")
+
+        print("=== AUDITORIA CONCLUÍDA COM SUCESSO ===")
+        print(f"Products -> Raw: {total_prod_raw} | Silver: {total_prod_silver} | Quarentena: {total_prod_quar}")
+        print(f"Events   -> Raw: {total_ev_raw} | Silver: {total_ev_silver} | Quarentena: {total_ev_quar}")
+
+    finally:
+        spark.stop()
+
+
+if __name__ == "__main__":
+    main()
