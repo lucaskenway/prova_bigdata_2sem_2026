@@ -102,8 +102,12 @@
 (mesmos campos)
 
 ## api
-(mesmos campos)
-
+- **Problema:** Disponibilizar os resultados do pipeline (receita por categoria, ranking top 5 e resumo) em rotas HTTP JSON com chaves ordenadas e respostas de erro padronizadas (`{"erro": ...}`).
+- **Escolha:** API REST com `FastAPI` e `Uvicorn` (`src/api.py`), carregando os arquivos prontos da pasta `--input` para a memória na inicialização em duas estruturas (lista ordenada e dicionário por categoria), inserindo as chaves dos dicionários já em ordem alfabética e usando handlers customizados para erros 404 e 405.
+- **Alternativas consideradas:** Usar `Flask` ou o módulo nativo `http.server` do Python.
+- **Por que a escolha:** Guardar os dados em **lista** entrega todas as categorias já ordenadas em `/receita-por-categoria`, enquanto o **dicionário** permite achar uma categoria específica direto pela chave em `/receita-por-categoria/{categoria}` sem varrer a lista inteira. Como o Python preserva a ordem de inserção das chaves e o `pipeline_summary.json` já foi salvo com `sort_keys=True`, todas as respostas saem ordenadas sem precisar reordenar a cada requisição HTTP.
+- **Limitações e riscos:** Como os arquivos são lidos apenas uma vez na subida do servidor, atualizações nos arquivos da pasta `--input` só aparecem se reiniciar a API; além disso, um único worker Uvicorn limita o atendimento sob muitas requisições simultâneas.
+- **O que mudaria em outro cenário:** Em produção, eu colocaria a API atrás de um Load Balancer com vários workers e conectaria os endpoints a um banco ou cache (Redis/DynamoDB) para refletir novos dados sem reiniciar o servidor.
 ## Nuvem (AWS)
 Uma entrada para cada decisão abaixo, com os mesmos campos:
 - Alternativa ao recurso bloqueado para criar o bucket

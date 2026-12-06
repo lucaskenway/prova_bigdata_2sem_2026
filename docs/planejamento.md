@@ -67,6 +67,30 @@ Considerei utilizar o Hadoop e também o Hadoop Streaming, que permite executar 
 Como limitação, essa implementação executa todas as etapas em uma única máquina. Portanto, ela simula o funcionamento do paradigma MapReduce, mas não realiza processamento distribuído de verdade.
 ## 5. Arquitetura
 
+![Arquitetura do pipeline](img/arquitetura_pipeline.png)
 ## 6. Riscos
 
+| # | Risco | Impacto | Probabilidade | Mitigação |
+|---|-------|---------|---------------|-----------|
+| R1 | Custo inesperado na AWS (Glue/Athena rodando com 5M de eventos) | Alto | Média | Usar o mínimo de DPUs no Glue Job, particionar a camada `gold/`, configurar AWS Budgets com alerta e rodar `terraform destroy` ao terminar |
+| R2 | Diferença de comportamento entre o Glue local e o da nuvem | Médio | Média | Validar primeiro o job local com a amostra e fixar as versões de Glue, Spark e Python iguais nos dois ambientes |
+| R3 | Dados inválidos entrando nas camadas `silver/` e `gold/` | Alto | Média | Regras de validação no ETL, com os registros rejeitados indo para `quarentena/`, e conferência de contagens (raw = silver + quarentena) |
+| R4 | Falha num estágio interromper o pipeline local | Médio | Baixa | O `pipeline.py` verifica o código de retorno de cada `subprocess` e para com uma mensagem clara. O `pytest` cobre NoSQL e API |
+| R5 | Falta de memória no container com Spark | Médio | Média | Ajustar `spark.driver.memory`, usar a amostra localmente e deixar o volume grande só para a AWS |
+| R6 | Credenciais AWS expostas no repositório | Alto | Baixa | Usar `aws configure` ou variáveis de ambiente, manter `.gitignore` para `*.tfstate`, `.env` e `.aws/`, e nunca versionar chaves |
+| R7 | Resultados diferentes entre execuções | Baixo | Baixa | Seed fixa (42) no `gerar_dados.py` e no modelo de ML |
+| R8 | Estado do Terraform perdido ou corrompido | Médio | Baixa | Backend remoto no S3 ou cópia de segurança do `terraform.tfstate` |
+
 ## 7. Cronograma
+
+| Etapa | Atividades | Entregável | Duração |
+|-------|-----------|------------|---------|
+| 1. Preparação | Dockerfile (Python 3.10 + JDK 17), estrutura do repositório, `gerar_dados.py` | Container funcionando e dados de amostra | 1 dia |
+| 2. Estágios de processamento | `wordcount`, `stream`, `rdd`, `nosql`, `sql`, `ml`, `nlp` | Saídas CSV/JSON de cada estágio | 3 dias |
+| 3. DW e visualização | `dw.py`, `viz.py`, `pipeline_summary.json` | Top 5 categorias e dataset do dashboard | 1 dia |
+| 4. API e testes | `api.py` (FastAPI), `pytest`, `pipeline.py` + `run.sh` | Pipeline completo rodando com `./run.sh` | 1 dia |
+| 5. Infra na AWS | Terraform: S3 (raw/silver/gold/quarentena), Glue Job, Crawler, Data Catalog | `terraform apply` sem erros | 1 dia |
+| 6. ETL em escala | Glue Job local com a amostra, depois na nuvem com 5M de eventos, e consultas no Athena | Camadas `silver/` e `gold/` populadas e consultas validadas | 2 dias |
+| 7. Documentação e entrega | README, diagrama, evidências (prints, métricas), `terraform destroy` | Repositório final entregue | 1 dia |
+
+**Total estimado:** cerca de 10 dias úteis.
