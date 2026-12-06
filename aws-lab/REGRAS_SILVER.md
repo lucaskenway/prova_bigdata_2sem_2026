@@ -129,3 +129,33 @@ A taxa representa uma proporção geral dos eventos, e não a conversão individ
 - **Silver:** limpa, valida e organiza os dados em Parquet.
 - **Quarentena:** guarda os registros rejeitados e seus motivos.
 - **Gold:** utiliza os dados limpos para gerar receitas e indicadores.
+## 8. Teste das regras (dados sujos)
+
+### O que foi testado
+* Explique com suas palavras que, como os dados gerados pelo `gerar_dados.py` vêm limpos, foi criado um conjunto de teste propositalmente sujo em `aws-lab/job/teste_sujo/` contendo 3 eventos válidos e 8 linhas com falhas controladas (uma para cada regra de validação, uma linha com dois erros simultâneos e um par de registros duplicados).
+
+### Tabela de resultados
+
+| Linha de teste (`event_id`) | Cenário testado | Motivo esperado | Motivo obtido | Status |
+| :--- | :--- | :--- | :--- | :---: |
+| Linhas 1 a 3 (originais) | Eventos válidos | Vai para a Silver | Foi para a Silver | ✅ |
+| `teste_1_nulo` | `user_id` nulo | `campo_nulo` | `campo_nulo` | ✅ |
+| `teste_2_tipo` | `price` igual a `"abc"` | `tipo_invalido` | `tipo_invalido` | ✅ |
+| `teste_3_dominio` | `event_type` igual a `"click"` | `event_type_invalido` | `event_type_invalido` | ✅ |
+| `teste_4_preco` | `price` negativo (`-15.0`) | `price_invalido` | `price_invalido` | ✅ |
+| `teste_5_dois_erros` | `event_type="click"` e `price=-15.0` | `event_type_invalido;price_invalido` | `event_type_invalido;price_invalido` | ✅ |
+| `teste_6_dup` (ts menor) | Primeira ocorrência do `event_id` repetido | Vai para a Silver | Foi para a Silver | ✅ |
+| `teste_6_dup` (ts maior) | Segunda ocorrência do `event_id` repetido | `event_id_duplicado` | `event_id_duplicado` | ✅ |
+| `teste_7_fk` | `product_id = 999999` (inexistente) | `product_id_inexistente` | `product_id_inexistente` | ✅ |
+
+### Conferência de auditoria
+* Registre o fechamento da conta: **`Raw (11) = Silver (4) + Quarentena (7)`**.
+
+### Aprendizado com o `teste_6_dup`
+* Explique com suas palavras que, na primeira tentativa do teste, as duas cópias do `teste_6_dup` foram parar na quarentena (a segunda por `event_id_duplicado` e a primeira por `product_id_inexistente`), porque o arquivo de teste usava `product_id = 1`, que não existia no catálogo. O código do job estava funcionando corretamente seguindo a ordem definida (deduplicar antes de validar a chave estrangeira), e o ajuste foi feito na massa de teste usando um `product_id` válido do `products.json`.
+
+### Evidências de execução local
+* Adicione os links relativos para os prints salvos na pasta `aws-lab/evidencias/` (lembrando que, como o `REGRAS_SILVER.md` já está dentro de `aws-lab/`, o caminho começa direto em `evidencias/`):
+
+![Execução local com dados limpos](evidencias/local_01_execucao_limpa.png)
+![Auditoria e quarentena com dados sujos](evidencias/local_02_auditoria_quarentena.png)
