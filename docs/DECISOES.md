@@ -29,8 +29,6 @@
 > **Limitações e riscos:** os 2% sem CPF não são deduplicados; CPF digitado errado gera duplicata.
 > **O que mudaria:** se a proporção sem CPF passasse de 10%, eu avaliaria combinar com comparação aproximada.
 
----
-
 # Decisões técnicas
 
 ## wordcount
@@ -98,7 +96,7 @@
 - **O que mudaria em outro cenário:** Se fosse um ranking direto sobre milhões de produtos ou clientes sem pré-agregação, eu faria a ordenação no Spark SQL ou DuckDB.
 
 ## Ambiente Docker
-- **Problema:** Empacotar Python, Java, Spark, scikit-learn e FastAPI em uma imagem que rode isolada e sem internet (`--network none`).
+- **Problema:** Empacotar Python, Java, PySpark, pandas e scikit-learn em uma imagem reproduzível que funcione isolada e sem internet (`--network none`).
 
 ## pipeline integrado
 (mesmos campos)
