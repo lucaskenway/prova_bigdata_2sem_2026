@@ -132,7 +132,8 @@ A taxa representa uma proporção geral dos eventos, e não a conversão individ
 ## 8. Teste das regras (dados sujos)
 
 ### O que foi testado
-* Explique com suas palavras que, como os dados gerados pelo `gerar_dados.py` vêm limpos, foi criado um conjunto de teste propositalmente sujo em `aws-lab/job/teste_sujo/` contendo 3 eventos válidos e 8 linhas com falhas controladas (uma para cada regra de validação, uma linha com dois erros simultâneos e um par de registros duplicados).
+
+Como os dados gerados pelo `gerar_dados.py` já vêm limpos, criei um arquivo de teste sujo em `aws-lab/job/teste_sujo/events.jsonl` com 11 registros: 3 eventos válidos originais, 7 linhas com erros propositais (cobrindo cada regra individualmente, uma linha com dois erros ao mesmo tempo e um evento duplicado) e a primeira ocorrência válida do evento duplicado.
 
 ### Tabela de resultados
 
@@ -149,13 +150,15 @@ A taxa representa uma proporção geral dos eventos, e não a conversão individ
 | `teste_7_fk` | `product_id = 999999` (inexistente) | `product_id_inexistente` | `product_id_inexistente` | ✅ |
 
 ### Conferência de auditoria
-* Registre o fechamento da conta: **`Raw (11) = Silver (4) + Quarentena (7)`**.
+
+A conta fechou exatamente como esperado: entraram 11 eventos na Raw, 4 foram gravados na Silver e 7 foram enviados para a quarentena (`Raw 11 = Silver 4 + Quarentena 7`).
 
 ### Aprendizado com o `teste_6_dup`
-* Explique com suas palavras que, na primeira tentativa do teste, as duas cópias do `teste_6_dup` foram parar na quarentena (a segunda por `event_id_duplicado` e a primeira por `product_id_inexistente`), porque o arquivo de teste usava `product_id = 1`, que não existia no catálogo. O código do job estava funcionando corretamente seguindo a ordem definida (deduplicar antes de validar a chave estrangeira), e o ajuste foi feito na massa de teste usando um `product_id` válido do `products.json`.
+
+Na primeira tentativa desse teste, as duas cópias do `teste_6_dup` acabaram indo para a quarentena: a segunda por `event_id_duplicado` e a primeira por `product_id_inexistente`. Isso aconteceu porque o arquivo de teste usava `product_id = 1`, que não existia no catálogo `products.json`. O código do job estava funcionando corretamente na ordem definida (deduplicar antes de validar a existência do produto), e o ajuste foi feito na massa de teste trocando para um `product_id` válido do catálogo.
 
 ### Evidências de execução local
-* Adicione os links relativos para os prints salvos na pasta `aws-lab/evidencias/` (lembrando que, como o `REGRAS_SILVER.md` já está dentro de `aws-lab/`, o caminho começa direto em `evidencias/`):
 
-![Execução local com dados limpos](evidencias/local_01_execucao_limpa.png)
-![Auditoria e quarentena com dados sujos](evidencias/local_02_auditoria_quarentena.png)
+![Comando de execução com dados sujos](evidencias/local_01_comando_job_sujo.png)
+![Auditoria e saída da quarentena](evidencias/local_02_auditoria_quarentena.png)
+![Comparação entre quarentena e Silver](evidencias/local_03_quarentena_silver.png)
