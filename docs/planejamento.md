@@ -68,6 +68,23 @@ Como limitação, essa implementação executa todas as etapas em uma única má
 ## 5. Arquitetura
 
 ![Arquitetura do pipeline](img/arquitetura.png)
+### Decisões da Arquitetura
+
+**Por que o desenho tem 3 blocos (origem, local e nuvem)?**
+A divisão em três blocos separa quem cria os dados de onde eles são processados. O bloco de **origem** (`gerar_dados.py`) gera tanto a amostra pequena quanto o dataset em escala com `seed=42`. O bloco **local** executa os 11 estágios da Parte A para demonstrar diferentes ferramentas de Big Data em uma máquina isolada, enquanto o bloco de **nuvem** (Parte B) pega o volume em escala e executa apenas o pipeline ETL em camadas (`raw → silver → gold`), gerando a receita por categoria (mesma regra de negócio do estágio `sql`) e a segunda tabela analítica na camada `gold`.
+
+**Por que tudo da Parte A roda dentro do Docker?**
+Ferramentas como o PySpark dependem de versões específicas do Java (JDK 17) e do Python (3.10) para funcionar sem erros de configuração. Colocar toda a Parte A dentro de um único container Docker garante que o ambiente seja idêntico em qualquer computador e permite que todos os estágios rodem offline, sem precisar instalar programas extras ou depender de acesso à internet durante a correção.
+
+**Por que a API lê arquivos prontos em vez de processar os dados?**
+A API atua apenas como camada de consulta (somente leitura, sem gravar ou alterar nenhum arquivo) e carrega os 4 artefatos consolidados (`revenue_by_category.csv`, `top_categories.csv`, `dashboard_dataset.csv` e `pipeline_summary.json`) em memória uma única vez, durante a inicialização do servidor. Se ela tivesse que rodar consultas Spark ou treinar modelos a cada requisição HTTP, cada chamada demoraria segundos e consumiria muita memória; lendo os dados já prontos da RAM, o FastAPI responde em poucos milissegundos.
+
+**Por que existe um Glue Job local além do da nuvem?**
+Primeiro, porque a execução local do script do Glue com um volume pequeno é um requisito obrigatório da Parte B (valendo 20% da nota dessa etapa). Segundo, por uma questão prática de tempo e custo: a sessão do AWS Learner Lab dura cerca de 4 horas e cada execução do Glue na nuvem leva alguns minutos para iniciar, então validar as regras de transformação localmente evita desperdício de créditos e de tempo de sessão com erros de código.
+
+**Por que os dados na AWS passam por raw → silver → gold, e para que serve a quarentena?**
+Organizar o S3 nas camadas `raw`, `silver` e `gold` separa os dados por maturidade: `raw` guarda os dados brutos sem alterações, `silver` armazena os registros limpos e tipados, e `gold` entrega as tabelas agregadas prontas para consulta no Athena. Já a pasta `quarentena/` isola os registros inválidos encontrados durante a limpeza junto com o **motivo da rejeição**, permitindo auditar falhas e conferir a integridade do volume processado (`raw = silver + quarentena`) para garantir que nenhum dado desapareça silenciosamente.
+
 ## 6. Riscos
 
 | # | Risco | Impacto | Probabilidade | Mitigação |
