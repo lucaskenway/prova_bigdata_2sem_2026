@@ -1,5 +1,6 @@
 import argparse
 import csv
+import os
 import sys
 from collections import defaultdict
 
@@ -30,14 +31,19 @@ def main():
     parser.add_argument("--output", required=True, help="Caminho do arquivo CSV de saída")
     args = parser.parse_args()
 
+    output_path = os.path.abspath(args.output)
+    output_dir = os.path.dirname(output_path)
+
     try:
         with open(args.input, mode="r", encoding="utf-8") as arquivo_entrada:
             conteudo = arquivo_entrada.read()
 
         resultado = processar_mapreduce(conteudo)
 
-        with open(args.output, mode="w", encoding="utf-8", newline="") as arquivo_saida:
-            escritor = csv.writer(arquivo_saida)
+        if output_dir:
+            os.makedirs(output_dir, exist_ok=True)
+        with open(output_path, mode="w", encoding="utf-8", newline="") as arquivo_saida:
+            escritor = csv.writer(arquivo_saida, lineterminator="\n")
             escritor.writerow(["word", "count"])
             escritor.writerows(resultado)
 
