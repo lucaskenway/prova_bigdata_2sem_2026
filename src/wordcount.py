@@ -7,7 +7,7 @@ from collections import defaultdict
 def processar_mapreduce(conteudo: str) -> list[tuple[str, int]]:
     # 1. MAP: normaliza para minúsculas, divide por espaços em branco e emite (palavra, 1)
     pares_mapeados = []
-    for palavra in conteudo.lower().split():
+    for palavra in conteudo.split():
         pares_mapeados.append((palavra, 1))
 
     # 2. SHUFFLE: agrupa todas as ocorrências por chave (palavra)
