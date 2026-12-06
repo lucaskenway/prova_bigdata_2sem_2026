@@ -1,8 +1,16 @@
 # Registro de Uso de IA (Claude)
 
 Este documento registra, em ordem cronológica, como o **Claude** foi utilizado durante o desenvolvimento deste projeto.
+## Sessão 0 — Exercício preparatório no celular
 
----
+### 0. Estudo dos estágios no Termux
+
+* **Data:** (data real, ou "anterior a 2026-12-05, não registrada")
+* **Ferramenta:** Claude Code, no Termux (celular)
+* **O que foi feito:** (a sua frase vai aqui)
+* **Correções no notebook:** .lower() do wordcount, int() do review_id, lineterminator, main sem parênteses, FastAPI fora do requirements
+* **Como validei:** Docker sem rede, pytest e curl
+* **Registro:** (prints do celular em docs/ia/, ou "histórico não exportado")
 
 ## Sessão 1 — Configuração de Docker e Organização do Projeto
 
@@ -68,3 +76,30 @@ Este documento registra, em ordem cronológica, como o **Claude** foi utilizado 
 * **O que foi pedido:** Comandos para mandar as alterações para o Git.
 * **O que a IA fez:** Passou os comandos `git add`, `git commit` e `git push` e alertou para conferir o `git status` antes, por causa de outros arquivos modificados.
 * **Revisão humana:** O autor conferiu os arquivos com `git status` e fez o commit e o push.
+
+### Redação e Revisão do Texto de Decisões da 
+Arquitetura (`planejamento.md`)
+* **Ferramenta utilizada:** Modelo de Linguagem (IA generativa).
+* **O que foi pedido:** Redação de 5 parágrafos curtos explicando as escolhas do diagrama de arquitetura (divisão em 3 blocos, uso do Docker, funcionamento da API, execução local do Glue Job e camadas medalhão com quarentena).
+* **O que foi ajustado após revisão:** Precisão técnica sobre o escopo da nuvem (apenas ETL `raw → silver → gold`, sem os 11 estágios), inclusão do peso de 20% da nota e limite de 4 horas do AWS Learner Lab para o Glue local, comportamento *read-only* e carga única em memória na inicialização da API, e registro do motivo de rejeição junto à regra de auditoria `raw = silver + quarentena`.
+
+
+### 11. Redação e revisão do texto de decisões da arquitetura (`planejamento.md`)
+
+* **Ferramenta:** IA generativa.
+* **O que foi pedido:** Ajuda para escrever cinco parágrafos explicando as escolhas do diagrama de arquitetura.
+* **O que foi ajustado:** O autor revisou o texto e corrigiu informações sobre a nuvem, o peso da nota, o limite de tempo do AWS Learner Lab, o funcionamento da API e as regras da Silver.
+
+---
+
+## Sessão 3 — Desenvolvimento do Glue Job e testes
+
+### 12. Ajuda com o Glue Job e testes da Silver
+
+* **Data:** 2026-12-06
+* **Ferramentas:** Google Gemini e Claude Opus 5.5
+* **O que foi pedido:** Ajuda para organizar o ETL em PySpark e testar as regras da Silver com dados sujos.
+* **O que a IA fez:** Ajudou a organizar o código, as validações, a quarentena e a geração da Gold.
+* **O que aproveitei:** Usei a estrutura do código e as sugestões de testes. Também reescrevi partes da documentação com minhas próprias palavras.
+* **Como validei:** Conferi a sintaxe e executei testes com dados limpos e sujos, verificando os resultados da Silver e da quarentena.
+* **Registro:** `docs/ia/12-etl-glue-e-teste-sujo.png`
