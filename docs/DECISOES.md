@@ -1,118 +1,130 @@
 # Decisões técnicas
 
-> Template. Apague as instruções em itálico e preencha tudo com as **suas**
-> escolhas. Cada estágio e cada parte da nuvem precisa de uma entrada.
-> Argumentos genéricos ("é a mais usada", "é mais fácil") não pontuam.
-> Use fatos dos dados da MercadoFacil: tamanho, formato, cardinalidade,
-> distribuição, custo, tempo medido.
-
-## Como preencher uma entrada
-
-| Campo | O que escrever |
-|---|---|
-| **Problema** | O que o estágio precisa resolver, em uma frase, com o contexto dos dados. |
-| **Escolha** | O que você usou (ferramenta, API, técnica ou modelo) e como ficou o desenho. |
-| **Alternativas consideradas** | Ao menos uma outra opção real, e o que ela faria diferente. |
-| **Por que a escolha** | Argumentos ligados ao problema e aos dados, com números ou testes seus quando possível. |
-| **Limitações e riscos** | Onde a sua escolha falha, fica cara ou não escala. |
-| **O que mudaria em outro cenário** | Que mudança nos dados ou nos requisitos faria você trocar de escolha. |
-
-### Exemplo de forma (domínio fictício, não faz parte da prova)
-
-> **Problema:** deduplicar 2 milhões de cadastros de clientes de uma rede de
-> farmácias que chegam em CSV diário.
-> **Escolha:** chave composta de CPF normalizado e data de nascimento, mantendo o registro mais recente.
-> **Alternativas consideradas:** comparação aproximada de nomes.
-> **Por que a escolha:** 98% dos registros têm CPF válido (medido em 50 mil
-> linhas), a chave exata é determinística e roda em uma passada. A comparação aproximada custaria
-> comparações quadráticas sem ganho para esses 98%.
-> **Limitações e riscos:** os 2% sem CPF não são deduplicados; CPF digitado errado gera duplicata.
-> **O que mudaria:** se a proporção sem CPF passasse de 10%, eu avaliaria combinar com comparação aproximada.
-
-# Decisões técnicas
-
 ## wordcount
-- **Problema:** Contar quantas vezes cada palavra exata aparece em um arquivo de texto (diferenciando maiúsculas de minúsculas) e salvar em CSV ordenado pela contagem (maior primeiro) e ordem alfabética.
-- **Escolha:** MapReduce em memória com Python puro (`conteudo.split()`, `defaultdict(list)`, `sum()` e `sort` com `(-item[1], item[0])`), salvando o CSV com `lineterminator="\n"`.
-- **Alternativas consideradas:** Hadoop / Hadoop Streaming, PySpark RDD (`flatMap` + `reduceByKey`) e `collections.Counter`.
-- **Por que a escolha:** Deixa claras as três etapas do MapReduce (Map, Shuffle e Reduce) sem precisar subir um cluster Hadoop nem esperar o Spark iniciar. Nos testes com `time`, o Python puro rodou em **0,291s** contra **[COLAR TEMPO DO SPARK]** do Spark local, mantendo a diferença entre maiúsculas e minúsculas (`case-sensitive`).
-- **Limitações e riscos:** Como carrega o arquivo inteiro na memória RAM de uma única máquina, textos de dezenas de gigabytes causariam falta de memória.
-- **O que mudaria em outro cenário:** Se os arquivos fossem maiores que a memória RAM da máquina (dezenas de GB), eu usaria Hadoop Streaming ou PySpark RDD distribuído em vários computadores.
+
+- **Problema:** Contar quantas vezes cada palavra aparece no arquivo, diferenciando letras maiúsculas e minúsculas.
+- **Escolha:** Usei Python puro com `split()`, `defaultdict`, `sum()` e `sort()` para contar e ordenar as palavras. O resultado é salvo em CSV.
+- **Alternativas consideradas:** Hadoop, PySpark RDD e `collections.Counter`.
+- **Por que escolhi:** O Python permite mostrar as etapas do MapReduce sem precisar iniciar um cluster ou esperar o Spark carregar, rodando todo o processamento em **0,291s**.
+- **Limitações e riscos:** O arquivo inteiro fica na memória RAM. Arquivos muito grandes podem consumir toda a memória.
+- **O que mudaria:** Se os arquivos fossem maiores que a memória disponível, usaria Hadoop Streaming ou PySpark distribuído.
 
 ## stream
-- **Problema:** Contar quantos eventos de cada tipo (`event_type`) aparecem no arquivo `events.jsonl` simulando um fluxo contínuo.
-- **Escolha:** Spark Structured Streaming com schema fixo (`StructType`), gatilho `.trigger(availableNow=True)`, `.outputMode("complete")`, cópia do arquivo de entrada para uma pasta temporária e gravação via `foreachBatch` + `.coalesce(1)`.
-- **Alternativas consideradas:** Ler de uma fila Apache Kafka em tempo real ou fazer leitura batch comum (`spark.read.json`).
-- **Por que a escolha:** Como a entrada da prova é um arquivo parado (`events.jsonl`) rodando sem internet (`--network none`), subir um servidor Kafka não faria sentido. O `readStream.json()` do Spark exige uma **pasta** para vigiar arquivos novos (e não o nome de um arquivo só), por isso o código copia o arquivo de `--input` para uma pasta temporária isolada antes de ler.
-- **Limitações e riscos:** O `.coalesce(1)` junta toda a saída em uma única partição antes de salvar, e copiar o arquivo de entrada usa o dobro de espaço temporário no disco.
-- **O que mudaria em outro cenário:** Em produção com dados chegando em tempo real, eu trocaria a leitura de pasta por um tópico Apache Kafka, mudaria `availableNow=True` para `processingTime="10 seconds"` e salvaria o checkpoint no S3.
+
+- **Problema:** Contar quantos eventos de cada tipo aparecem no arquivo `events.jsonl`.
+- **Escolha:** Usei Spark Structured Streaming, com um esquema definido e o modo `availableNow=True`. O arquivo é copiado para uma pasta temporária antes da leitura.
+- **Alternativas consideradas:** Apache Kafka ou leitura normal com `spark.read.json`.
+- **Por que escolhi:** O arquivo da prova não recebe dados continuamente e a execução acontece sem internet. Por isso, não precisava configurar um servidor Kafka. O Spark Streaming também precisa acompanhar uma pasta, e não um arquivo isolado.
+- **Limitações e riscos:** A cópia do arquivo ocupa espaço extra no disco. O uso de `.coalesce(1)` também junta os dados em uma única partição.
+- **O que mudaria:** Em um sistema com eventos chegando o tempo todo, usaria Kafka e configuraria o processamento contínuo.
 
 ## NoSQL
-- **Problema:** Contar quantos produtos existem por categoria a partir de uma coleção de documentos JSON/JSONL.
-- **Escolha:** Coleção orientada a documentos em memória com Python puro (`DocumentCollection`), usando etapas no estilo MongoDB (`$match`, `$group` e `$sort`) e salvando o JSON ordenado.
-- **Alternativas consideradas:** Banco chave-valor puro (como Redis, onde o valor é um bloco fechado e não dá para filtrar ou agrupar por campos internos sem abrir tudo no código) ou subir um servidor MongoDB local.
-- **Por que a escolha:** O modelo de documentos mantém os campos do catálogo (`product_id`, `category`, `brand`, `price`, `title`) e permite agrupar direto por `category` sem precisar de um banco rodando em segundo plano no container sem rede (`--network none`).
-- **Limitações e riscos:** Guarda todos os documentos na RAM e percorre a lista inteira a cada etapa, sem índices.
-- **O que mudaria em outro cenário:** Com milhões de produtos ou muitos acessos ao mesmo tempo, eu usaria um MongoDB ou Amazon DocumentDB gerenciado com índice no campo `category`.
+
+- **Problema:** Contar quantos produtos existem em cada categoria.
+- **Escolha:** Criei uma coleção de documentos em memória usando Python, com operações parecidas com as do MongoDB, como `$match`, `$group` e `$sort`.
+- **Alternativas consideradas:** Redis ou um servidor MongoDB local.
+- **Por que escolhi:** A coleção mantém os campos dos produtos e permite agrupar os dados por categoria sem precisar iniciar outro banco de dados.
+- **Limitações e riscos:** Todos os documentos ficam na memória RAM e não existem índices para acelerar as consultas.
+- **O que mudaria:** Se a quantidade de produtos ou de acessos aumentasse muito, usaria MongoDB ou Amazon DocumentDB.
 
 ## RDD
-- **Problema:** Somar o valor total gasto por cada `user_id` olhando apenas eventos de compra (`purchase`) no `events.jsonl`.
-- **Escolha:** API RDD do PySpark (`sc.textFile`), usando `map`, `filter`, `reduceByKey` e `sortBy`, gravando o CSV com `lineterminator="\n"`.
-- **Alternativas consideradas:** Usar `groupByKey` no RDD ou fazer com DataFrames / Spark SQL.
-- **Por que a escolha:** Dentro de RDD, o `reduceByKey` soma os valores localmente em cada partição antes de mandar pela rede (Shuffle), economizando banda e memória em comparação ao `groupByKey` (que envia todos os registros soltos pela rede).
-- **Limitações e riscos:** RDDs não passam pelo otimizador automático do Spark e gastam CPU convertendo dados entre Python e Java (JVM) a cada etapa.
-- **O que mudaria em outro cenário:** Se não fosse obrigatório usar RDD, eu faria com Spark DataFrames (`groupBy("user_id").agg(sum("price"))`) para ser mais rápido e simples.
+
+- **Problema:** Somar o valor das compras de cada usuário, considerando apenas os eventos do tipo `purchase`.
+- **Escolha:** Usei a API RDD do PySpark com `textFile`, `map`, `filter`, `reduceByKey` e `sortBy`.
+- **Alternativas consideradas:** `groupByKey`, Spark DataFrames e Spark SQL.
+- **Por que escolhi:** O `reduceByKey` soma os valores antes de enviar os dados pela rede. Isso evita enviar todos os registros separadamente, como aconteceria com `groupByKey`.
+- **Limitações e riscos:** RDD não aproveita o otimizador automático do Spark e pode ter mais custo de processamento entre Python e Java.
+- **O que mudaria:** Se não fosse obrigatório usar RDD, escolheria Spark DataFrames, que são mais simples e podem ser mais rápidos.
 
 ## SQL
-- **Problema:** Cruzar as compras (`events.parquet`) com o catálogo (`products.parquet`) para calcular a receita total por categoria em ordem alfabética.
-- **Escolha:** Spark SQL com views temporárias (`createOrReplaceTempView`), `INNER JOIN` por `product_id`, filtro `WHERE e.event_type = 'purchase'` e `GROUP BY p.category`.
-- **Alternativas consideradas:** Fazer o join usando RDD (`pairRDD.join`) ou juntar as tabelas em memória com Pandas.
-- **Por que a escolha:** Como os arquivos estão em Parquet, o Spark lê apenas as colunas necessárias e empurra o filtro de compras direto para a leitura do arquivo, como mostra o `.explain()` (**[COLAR SAÍDA REAL DO PushedFilters, TIPO DE JOIN DO .explain() E TAMANHO DO products.parquet]**).
-- **Limitações e riscos:** O cruzamento usa `product_id`; se poucos produtos tiverem quase todas as compras (*data skew*) em uma base gigante onde `products` passe de 10 MB (`spark.sql.autoBroadcastJoinThreshold`), o join padrão do Spark para tabelas grandes (**SortMergeJoin**) vai sobrecarregar poucos executores.
-- **O que mudaria em outro cenário:** Se `products.parquet` passasse de 10 MB (ex.: 30 MB), mas ainda coubesse na memória RAM dos executores, eu aumentaria `spark.sql.autoBroadcastJoinThreshold` para manter o broadcast sem trafegar a tabela de eventos na rede.
+
+- **Problema:** Juntar os dados de compras com o catálogo de produtos para calcular a receita por categoria.
+- **Escolha:** Usei Spark SQL com views temporárias, `INNER JOIN`, filtro de compras e `GROUP BY`.
+- **Alternativas consideradas:** Fazer o cruzamento com RDD ou Pandas.
+- **Por que escolhi:**  Os arquivos estão em Parquet. Assim, o Spark consegue ler apenas as colunas necessárias e aplicar filtros durante a leitura, evitando carregar dados desnecessários na memória.
+- **Limitações e riscos:** Se muitos registros estiverem concentrados nos mesmos produtos, o processamento pode ficar desequilibrado. Isso pode deixar algumas partes do trabalho mais lentas.
+- **O que mudaria:** Se a tabela de produtos ficasse maior, mas ainda coubesse na memória dos executores, avaliaria aumentar o limite de broadcast do Spark.
 
 ## ML
-- **Problema:** Treinar um modelo para prever se o usuário converteu (`converteu`) usando `price`, `price_ratio` e `user_bucket` do `features.parquet` e salvar a acurácia em JSON.
-- **Escolha:** `DecisionTreeClassifier(random_state=42)` do `scikit-learn` com 70% dos dados para treino e 30% para teste (`train_test_split(..., test_size=0.3, random_state=42)`).
-- **Alternativas consideradas:** Regressão Logística (`LogisticRegression`) ou Spark MLlib.
-- **Por que a escolha:** A árvore de decisão não exige colocar as colunas na mesma escala, captura relações não-lineares entre preço e faixa de usuário e treinou em **[COLAR TEMPO DO time ml]** (incluindo a subida do container Docker) sem precisar abrir o Spark. O `random_state=42` garante sempre o mesmo resultado.
-- **Limitações e riscos:** Uma árvore única sem limite de profundidade pode decorar os dados de treino (*overfitting*), e olhar só a acurácia pode enganar se houver muito mais casos de não-conversão do que de conversão.
-- **O que mudaria em outro cenário:** Em produção com mais dados, eu usaria `RandomForestClassifier` ou `LightGBM`, validação cruzada e métricas como F1-Score e ROC-AUC.
+
+- **Problema:** Criar um modelo para prever se um evento representa uma conversão, usando os dados de `features.parquet`.
+- **Escolha:** Usei `DecisionTreeClassifier` do scikit-learn, separando 70% dos dados para treino e 30% para teste.
+- **Alternativas consideradas:** Regressão Logística e Spark MLlib.
+- **Por que escolhi:** A árvore de decisão consegue trabalhar com relações entre os dados sem exigir que todas as colunas tenham a mesma escala. Também permite executar o treinamento sem iniciar o Spark.
+- **Limitações e riscos:** A árvore pode decorar os dados de treino e apresentar resultados piores em dados novos. A acurácia sozinha também pode não mostrar todos os problemas do modelo.
+- **O que mudaria:** Com mais dados, testaria Random Forest ou LightGBM e usaria outras medidas, como F1-Score e ROC-AUC.
 
 ## NLP
-- **Problema:** Contar as palavras (tokens) e classificar o sentimento (`pos`, `neg`, `neu`) das avaliações em `reviews.jsonl`, ordenando por `review_id` crescente.
-- **Escolha:** Classificador baseado em listas (`set`) de palavras positivas e negativas em Python puro, limpando cada palavra com `.lower().strip(string.punctuation)` e mantendo `review_id` como texto (`'rev-000000000000'`).
-- **Alternativas consideradas:** Converter `review_id` para `int`, usar modelos clássicos leves como `TF-IDF + Regressão Logística` (que rodam offline, mas precisam de base rotulada para treinar) ou modelos pesados como `BERT` (que exigem baixar pesos da internet).
-- **Por que a escolha:** Buscar palavras em um `set` é instantâneo, funciona 100% offline sem precisar de dados de treino e manter `review_id` como string evita erro no prefixo `'rev-'` enquanto ordena certo por causa dos zeros à esquerda. O `.lower().strip(string.punctuation)` faz palavras como `"Excelente!"` baterem com `"excelente"` na lista.
-- **Limitações e riscos:** Como o código não tira acentos, palavras com acento no texto (como `"não"` ou `"ótima"`) não batem com as palavras sem acento da lista (`"nao"`, `"otima"`). Além disso, analisar palavra por palavra não entende negações juntas (ex.: `"nao e ruim"` conta `"ruim"` como negativo), e limpar pontuação/maiúsculas pode dar diferença se a correção esperar o texto exato sem limpeza.
-- **O que mudaria em outro cenário:** Eu removeria acentos antes de buscar na lista e, se houvesse uma base rotulada maior, treinaria um modelo leve `TfidfVectorizer(ngram_range=(1, 2))` com `LogisticRegression` offline para pegar pares de palavras como `"nao gostei"`.
+
+- **Problema:** Contar palavras e identificar o sentimento das avaliações como positivo, negativo ou neutro.
+- **Escolha:** Usei listas de palavras positivas e negativas em Python. Antes da análise, as palavras passam por uma limpeza de letras maiúsculas e pontuação.
+- **Alternativas consideradas:** Converter o `review_id` para número, usar TF-IDF com Regressão Logística ou modelos maiores, como BERT.
+- **Por que escolhi:** A solução funciona sem internet e não precisa de uma base de dados para treinamento. Mantive o `review_id` como texto porque ele possui o prefixo `rev-`.
+- **Limitações e riscos:** O método não entende bem frases com negação. Por exemplo, pode interpretar a palavra "ruim" como negativa mesmo em uma frase como "não é ruim". Também não remove acentos.
+- **O que mudaria:** Removeria os acentos e testaria um modelo com TF-IDF e Regressão Logística se tivesse uma base maior de avaliações classificadas.
 
 ## DW
-- **Problema:** Gerar o ranking das 5 categorias com maior receita a partir do `revenue_by_category.csv`, ordenando por receita decrescente e desempatando por nome crescente (`A -> Z`).
-- **Escolha:** Leitura com `csv.DictReader` em Python puro e ordenação com `registros.sort(key=lambda item: (-item[1], item[0]))`, pegando os 5 primeiros (`[:5]`) e salvando com `lineterminator="\n"`.
-- **Alternativas consideradas:** Usar `reverse=True` na ordenação ou fazer a consulta no Spark SQL / DuckDB.
-- **Por que a escolha:** O arquivo já chega agregado com poucas linhas e rodou em **[COLAR TEMPO DO time dw]** sem o tempo de abrir o Spark. Negar a receita (`-item[1]`) ordena do maior para o menor enquanto mantém o desempate alfabético `A -> Z` (o que `reverse=True` inverteria para `Z -> A`).
-- **Limitações e riscos:** Carrega toda a lista na memória RAM antes de ordenar.
-- **O que mudaria em outro cenário:** Se fosse um ranking direto sobre milhões de produtos ou clientes sem pré-agregação, eu faria a ordenação no Spark SQL ou DuckDB.
+
+- **Problema:** Mostrar as cinco categorias com maior receita, da maior para a menor.
+- **Escolha:** Usei `csv.DictReader` para ler os dados e `sort()` para ordenar a receita. Depois, selecionei os cinco primeiros resultados.
+- **Alternativas consideradas:** Usar `reverse=True`, Spark SQL ou DuckDB.
+- **Por que escolhi:** O arquivo já possui poucas linhas e os dados estão agrupados. O uso de `-item[1]` permite ordenar a receita do maior para o menor e manter a ordem alfabética nos empates.
+- **Limitações e riscos:** Todos os dados são carregados na memória antes da ordenação.
+- **O que mudaria:** Se fosse necessário ordenar milhões de registros, usaria Spark SQL ou DuckDB.
+
+## viz
+
+- **Problema:** Preparar o dataset final para visualização a partir do arquivo `top_categories.csv`, adicionando a participação percentual (`pct_share`) de cada categoria e gerando o CSV de saída.
+- **Escolha:** Usei Python puro com os módulos `csv` e `argparse`. O `pct_share` foi calculado somando a receita total de todos os registros (`sum`) e dividindo a receita de cada categoria por esse total multiplicado por 100 (`receita / total_receita * 100`).
+- **Alternativas consideradas:** Pandas, Matplotlib (para gerar imagem PNG diretamente) ou conectar direto em uma ferramenta de dashboard.
+- **Por que escolhi:** O arquivo `top_categories.csv` já vem agregado com poucas linhas, então o módulo `csv` nativo resolve o cálculo rápido, sem dependências pesadas e sem precisar de interface gráfica ou internet dentro do Docker.
+- **Limitações e riscos:** O script gera apenas os dados tabulares preparados, sem criar o gráfico visualmente. Além disso, o arredondamento em duas casas decimais (`:.2f`) pode fazer com que a soma final dos percentuais fique ligeiramente diferente de 100%.
+- **O que mudaria:** Em uma empresa no dia a dia, conectaria essa tabela diretamente a uma ferramenta de BI interativa (como Amazon QuickSight, Metabase ou Power BI) para atualizar os gráficos automaticamente.
 
 ## Ambiente Docker
-- **Problema:** Empacotar Python, Java, PySpark, pandas e scikit-learn em uma imagem reproduzível que funcione isolada e sem internet (`--network none`).
 
-## pipeline integrado
-(mesmos campos)
+- **Problema:** Criar um ambiente que tenha as ferramentas necessárias para executar os estágios do projeto, sem depender da internet durante os testes.
+- **Escolha:** Usei Docker com uma imagem baseada em Debian Bookworm, Python 3.10 e Java 17. Instalei as dependências necessárias para o projeto e configurei o `SPARK_LOCAL_HOSTNAME`. Também organizei os arquivos com o `Dockerfile` e o `.dockerignore`.
+- **Alternativas consideradas:** Instalar todas as ferramentas diretamente no Ubuntu ou utilizar uma imagem pronta com Spark e Python.
+- **Por que escolhi:** O Docker mantém as dependências do projeto em um ambiente separado e facilita executar os testes sempre com as mesmas versões. Também permite executar o projeto sem acesso à internet usando `--network none`.
+- **Limitações e riscos:** A imagem ocupa espaço em disco e precisa ser reconstruída quando as dependências ou configurações mudam. O Spark também consome bastante memória durante a execução.
+- **O que mudaria:** Em um ambiente com mais recursos, avaliaria uma configuração com vários contêineres ou um cluster Spark para distribuir o processamento.
 
-## api
-- **Problema:** Disponibilizar os resultados do pipeline (receita por categoria, ranking top 5 e resumo) em rotas HTTP JSON com chaves ordenadas e respostas de erro padronizadas (`{"erro": ...}`).
-- **Escolha:** API REST com `FastAPI` e `Uvicorn` (`src/api.py`), carregando os arquivos prontos da pasta `--input` para a memória na inicialização em duas estruturas (lista ordenada e dicionário por categoria), inserindo as chaves dos dicionários já em ordem alfabética e usando handlers customizados para erros 404 e 405.
-- **Alternativas consideradas:** Usar `Flask` ou o módulo nativo `http.server` do Python.
-- **Por que a escolha:** Guardar os dados em **lista** entrega todas as categorias já ordenadas em `/receita-por-categoria`, enquanto o **dicionário** permite achar uma categoria específica direto pela chave em `/receita-por-categoria/{categoria}` sem varrer a lista inteira. Como o Python preserva a ordem de inserção das chaves e o `pipeline_summary.json` já foi salvo com `sort_keys=True`, todas as respostas saem ordenadas sem precisar reordenar a cada requisição HTTP.
-- **Limitações e riscos:** Como os arquivos são lidos apenas uma vez na subida do servidor, atualizações nos arquivos da pasta `--input` só aparecem se reiniciar a API; além disso, um único worker Uvicorn limita o atendimento sob muitas requisições simultâneas.
-- **O que mudaria em outro cenário:** Em produção, eu colocaria a API atrás de um Load Balancer com vários workers e conectaria os endpoints a um banco ou cache (Redis/DynamoDB) para refletir novos dados sem reiniciar o servidor.
+## Pipeline integrado
+
+- **Problema:** Executar os estágios do projeto em sequência e reunir os sete resultados no arquivo `pipeline_summary.json`.
+- **Escolha:** Usei um script Python (`src/pipeline.py`) que executa cada etapa pelo `run.sh`. Também usei uma pasta temporária, que é apagada ao final.
+- **Alternativas consideradas:** Importar as funções diretamente ou executar tudo por um script Bash.
+- **Por que escolhi:** Dessa forma, cada etapa roda separadamente e usa o mesmo comando que será utilizado nos testes. Também evitei executar o estágio `viz`, porque ele não é necessário para gerar o resumo.
+- **Limitações e riscos:** O Spark precisa iniciar e fechar em algumas etapas, aumentando o tempo total. Além disso, as etapas são executadas uma depois da outra.
+- **O que mudaria:** Em um ambiente de produção, avaliaria ferramentas como Apache Airflow ou AWS Step Functions.
+
+## API
+
+- **Problema:** Disponibilizar os resultados do projeto por meio de rotas HTTP que retornam dados em JSON.
+- **Escolha:** Usei FastAPI e Uvicorn. Os arquivos são carregados na memória quando a API inicia: uma lista mantém todas as categorias em ordem e um dicionário permite buscar uma categoria específica sem percorrer toda a lista.
+- **Alternativas consideradas:** Flask ou o módulo `http.server` do Python.
+- **Por que escolhi:** O FastAPI gerencia as rotas, valida parâmetros e serializa os retornos para JSON automaticamente com os cabeçalhos HTTP corretos, algo que teria de ser programado na mão no `http.server`. Além disso, inclui o `TestClient`, que permitiu testar os endpoints direto no `test_api.py` sem precisar subir um servidor externo.
+- **Limitações e riscos:** Se os arquivos forem atualizados, será necessário reiniciar a API para carregar os novos dados. Um único worker também pode limitar o atendimento de muitas requisições.
+- **O que mudaria:** Em produção, usaria vários workers e avaliaria um banco de dados ou cache para atualizar as informações sem reiniciar a API.
+
 ## Nuvem (AWS)
-Uma entrada para cada decisão abaixo, com os mesmos campos:
-- Alternativa ao recurso bloqueado para criar o bucket
-- Definição e propósito de cada camada (`raw`, `silver`, `gold`)
-- Regras de validação da silver e tratamento dos rejeitados
-- Escolha das tabelas gold
-- Tipo e número de workers do job
-- Organização física dos dados comparada no Athena
+
+Para testar o projeto na AWS e respeitar os limites do laboratório, usei um conjunto de dados com **1 milhão de eventos**, ocupando **130,7 MiB** na camada `raw/`.
+
+| Etapa / Consulta | Tempo | Resultado |
+|---|---:|---|
+| Dataset na camada Raw | - | 1 milhão de eventos, 130,7 MiB |
+| AWS Glue Job (2 workers G.1X) | 135 s | SUCCEEDED |
+| Consulta Gold (taxa de conversão) | 447 ms | 0,15 KB |
+| Consulta em JSON (`events_json`) | 1,324 s | 124,03 MB |
+| Consulta em Parquet (`events_parquet`) | 838 ms | 175,97 KB |
+
+## Comparação de organização física: JSON e Parquet
+
+Fiz a mesma consulta no Athena para contar os eventos por tipo, usando os mesmos 1 milhão de registros. A diferença foi o formato dos arquivos: JSON e Parquet.
+
+- **JSON:** O Athena leu 124,03 MB. Isso acontece porque os dados ficam organizados por linha. Mesmo precisando apenas da coluna `event_type`, foi necessário ler o arquivo inteiro.
+- **Parquet:** O Athena leu apenas 175,97 KB. Como o formato organiza os dados por coluna, foi possível ler somente `event_type`.
+- **Compressão:** A coluna `event_type` possui apenas três valores diferentes, que se repetem muitas vezes. O Parquet consegue aproveitar essa repetição para reduzir o tamanho dos dados.
+- **Custo:** Como o Athena cobra de acordo com o volume de dados lidos, o Parquet reduziu bastante a quantidade de dados consultados. A leitura foi cerca de 700 vezes menor que no JSON.
