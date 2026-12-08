@@ -110,21 +110,29 @@
 
 ## Nuvem (AWS)
 
-Para testar o projeto na AWS e respeitar os limites do laboratório, usei um conjunto de dados com **1 milhão de eventos**, ocupando **130,7 MiB** na camada `raw/`.
+### Bucket S3 e Terraform
 
-| Etapa / Consulta | Tempo | Resultado |
-|---|---:|---|
-| Dataset na camada Raw | - | 1 milhão de eventos, 130,7 MiB |
-| AWS Glue Job (2 workers G.1X) | 135 s | SUCCEEDED |
-| Consulta Gold (taxa de conversão) | 447 ms | 0,15 KB |
-| Consulta em JSON (`events_json`) | 1,324 s | 124,03 MB |
-| Consulta em Parquet (`events_parquet`) | 838 ms | 175,97 KB |
+- **Problema:** Criar o bucket S3 para armazenar os dados do projeto.
+- **Escolha:** Utilizar o recurso `awscc_s3_bucket`, do provider AWS Cloud Control.
+- **Alternativas consideradas:** Utilizar `aws_s3_bucket` ou criar o bucket manualmente pelo console da AWS.
+- **Por que escolhi:** O ambiente Learner Lab bloqueou a criação pelo recurso tradicional `aws_s3_bucket`, devido às políticas de permissão. Com `awscc_s3_bucket`, consegui criar o bucket usando Terraform e manter a infraestrutura definida em código.
+- **Limitações:** O Learner Lab possui permissões restritas e nem todos os recursos da AWS podem ser criados ou alterados.
+- **O que mudaria:** Em uma conta AWS sem essas restrições, poderia avaliar o uso de `aws_s3_bucket`, conforme a compatibilidade e as necessidades do projeto.
 
-## Comparação de organização física: JSON e Parquet
+### Processamento com AWS Glue
 
-Fiz a mesma consulta no Athena para contar os eventos por tipo, usando os mesmos 1 milhão de registros. A diferença foi o formato dos arquivos: JSON e Parquet.
+- **Problema:** Processar os dados da camada Raw e gerar as camadas Silver, Gold e quarentena.
+- **Escolha:** Utilizar AWS Glue 4.0 com 2 workers do tipo `G.1X`, totalizando 2 DPUs.
+- **Alternativas consideradas:** Utilizar Amazon EMR, aumentar a quantidade de workers ou escolher workers do tipo `G.2X`.
+- **Por que escolhi:** O Glue é um serviço serverless, então não precisei criar nem administrar um cluster. Além disso, o enunciado solicita o uso do Glue 4.0. A configuração escolhida processou 1 milhão de eventos em aproximadamente 135 segundos. A comparação de custos também mostrou que aumentar a quantidade de workers reduz o tempo de execução, mas não necessariamente o total de DPU-hora para a mesma carga de trabalho. O EMR não foi escolhido porque exigiria uma configuração de cluster que não era necessária para este projeto.
+- **Limitações:** O tempo de execução e o custo dependem do volume de dados e dos recursos utilizados. O ambiente Learner Lab também limita algumas configurações.
+- **O que mudaria:** Para volumes maiores, faria novos testes com diferentes quantidades e tipos de workers antes de definir a configuração.
 
-- **JSON:** O Athena leu 124,03 MB. Isso acontece porque os dados ficam organizados por linha. Mesmo precisando apenas da coluna `event_type`, foi necessário ler o arquivo inteiro.
-- **Parquet:** O Athena leu apenas 175,97 KB. Como o formato organiza os dados por coluna, foi possível ler somente `event_type`.
-- **Compressão:** A coluna `event_type` possui apenas três valores diferentes, que se repetem muitas vezes. O Parquet consegue aproveitar essa repetição para reduzir o tamanho dos dados.
-- **Custo:** Como o Athena cobra de acordo com o volume de dados lidos, o Parquet reduziu bastante a quantidade de dados consultados. A leitura foi cerca de 700 vezes menor que no JSON.
+### Formato de armazenamento
+
+- **Problema:** Escolher um formato de armazenamento para facilitar as consultas e reduzir a quantidade de dados lidos pelo Athena.
+- **Escolha:** Utilizar Parquet nas camadas Silver e Gold, mantendo os arquivos JSON na camada Raw.
+- **Alternativas consideradas:** Manter os dados em JSON ou utilizar CSV nas camadas processadas.
+- **Por que escolhi:** O Parquet é um formato colunar e permite que o Athena leia apenas as colunas necessárias para a consulta. No teste realizado, a consulta em JSON leu 124,03 MB e levou 1,324 segundo. Em Parquet, leu 175,97 KB e levou 838 milissegundos. Isso reduziu bastante a quantidade de dados lidos e o tempo da consulta.
+- **Limitações:** O Parquet não é tão simples de visualizar ou editar manualmente quanto JSON e CSV. Também exige ferramentas que reconheçam esse formato e seu esquema.
+- **O que mudaria:** Avaliaria particionar as camadas Silver e Gold por data ou por `event_type`, conforme o padrão das consultas, para reduzir ainda mais a leitura no Athena. Também poderia avaliar a compressão dos arquivos JSON da camada Raw.
