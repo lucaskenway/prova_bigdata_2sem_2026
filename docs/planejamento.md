@@ -90,7 +90,7 @@ Organizar o S3 nas camadas `raw`, `silver` e `gold` separa os dados por maturida
 | # | Risco | Impacto | Probabilidade | Mitigação |
 |---|-------|---------|---------------|-----------|
 | R1 | Custo inesperado na AWS (Glue/Athena rodando com 5M de eventos) | Alto | Média | Usar o mínimo de DPUs no Glue Job, particionar a camada `gold/`, configurar AWS Budgets com alerta e rodar `terraform destroy` ao terminar |
-| R2 | Diferença de comportamento entre o Glue local e o da nuvem | Médio | Média | Validar primeiro o job local com a amostra e fixar as versões de Glue, Spark e Python iguais nos dois ambientes |
+| R2 | Diferença de comportamento entre o Glue local e o da nuvem | Médio | Média | Validar o ETL primeiro no Docker com dados pequenos e dados sujos, verificando as regras de validação e a quarentena. Utilizar funções compatíveis com as versões do Spark nos dois ambientes e confirmar o funcionamento na execução real do Glue 4.0, que concluiu com status `SUCCEEDED` ao processar 1 milhão de eventos. |
 | R3 | Dados inválidos entrando nas camadas `silver/` e `gold/` | Alto | Média | Regras de validação no ETL, com os registros rejeitados indo para `quarentena/`, e conferência de contagens (raw = silver + quarentena) |
 | R4 | Falha num estágio interromper o pipeline local | Médio | Baixa | O `pipeline.py` verifica o código de retorno de cada `subprocess` e para com uma mensagem clara. O `pytest` cobre NoSQL e API |
 | R5 | Falta de memória no container com Spark | Médio | Média | Ajustar `spark.driver.memory`, usar a amostra localmente e deixar o volume grande só para a AWS |

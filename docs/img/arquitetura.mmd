@@ -1,0 +1,134 @@
+flowchart TB
+
+    %% 1. Origem dos dados
+    subgraph ORIGEM["1. Origem dos Dados (gerar_dados.py - seed 42)"]
+        direction TB
+        GERAR["gerar_dados.py"]
+        AMOSTRA["data/amostra (~36 KB)<br/>titles.txt | events.jsonl<br/>products.json<br/>events.parquet | products.parquet<br/>features.parquet | reviews.jsonl"]
+        ESCALA["aws-lab/data/escala<br/>(--modo escala | 1M eventos)"]
+        GERAR -->|"modo amostra"| AMOSTRA
+        GERAR -->|"--modo escala"| ESCALA
+    end
+
+    %% 2. Ambiente local
+    subgraph LOCAL["2. Ambiente Local - Container Docker (Python 3.10 + JDK 17)"]
+        direction TB
+
+        subgraph ORQ["Orquestração e Testes"]
+            PIPE["pipeline.py + run.sh<br/>(orquestra 7 estágios via subprocess)"]
+            TESTES["pytest<br/>(testa round-trip NoSQL e API)"]
+        end
+
+        subgraph GLUELOCAL["Validação local do ETL"]
+            GLUE_L["ETL local com PySpark<br/>(validação com volume reduzido)"]
+        end
+
+        subgraph ESTAGIOS["Estágios de Processamento (Parte A)"]
+            WC["wordcount.py<br/>(MapReduce Python)"]
+            RDD["rdd.py<br/>(Spark RDD)"]
+            ML["ml.py<br/>(DecisionTree)"]
+            STREAM["stream.py<br/>(Spark Streaming)"]
+            NLP["nlp.py<br/>(Léxico)"]
+            NOSQL["nosql.py<br/>(Documentos)"]
+            SQL["sql.py<br/>(Spark SQL)"]
+        end
+
+        subgraph SAIDAS["Saídas dos Estágios"]
+            WC_OUT["wordcount.csv"]
+            RDD_OUT["revenue_by_user.csv"]
+            ML_OUT["ml_metrics.json"]
+            STREAM_OUT["event_counts.csv"]
+            NLP_OUT["sentiment.csv"]
+            NOSQL_OUT["catalog_query.json"]
+            SQL_OUT["revenue_by_category.csv"]
+        end
+
+        subgraph DWVIZ["DW, Visualização e Consumo Local"]
+            DW["dw.py<br/>(Top 5 Categorias)"]
+            TOP["top_categories.csv"]
+            VIZ["viz.py<br/>(Participação %)"]
+            DASH["dashboard_dataset.csv"]
+            SUMMARY["pipeline_summary.json"]
+            API["api.py (FastAPI + Uvicorn)<br/>/health | /receita-por-categoria<br/>/top-categorias | /resumo"]
+        end
+
+        %% Processamento individual
+        WC --> WC_OUT
+        RDD --> RDD_OUT
+        ML --> ML_OUT
+        STREAM --> STREAM_OUT
+        NLP --> NLP_OUT
+        NOSQL --> NOSQL_OUT
+        SQL --> SQL_OUT
+
+        %% DW e visualização
+        SQL_OUT --> DW
+        DW --> TOP
+        TOP --> VIZ
+        VIZ --> DASH
+
+        %% Consumo pela API
+        SUMMARY --> API
+        TOP -.->|"verifica existência"| API
+        DASH --> API
+        SQL_OUT --> API
+
+        %% Orquestração e testes
+        PIPE -.->|"subprocess"| STREAM
+        PIPE -.->|"subprocess"| NOSQL
+        PIPE -.->|"subprocess"| RDD
+        PIPE -.->|"subprocess"| SQL
+        PIPE -.->|"subprocess"| ML
+        PIPE -.->|"subprocess"| NLP
+        PIPE -.->|"subprocess"| DW
+        PIPE -->|"gera resumo"| SUMMARY
+        TESTES -.->|"valida"| NOSQL
+        TESTES -.->|"valida"| API
+    end
+
+    %% 3. Nuvem AWS
+    subgraph AWS["3. Nuvem AWS - us-east-1 (Parte B - Escala)"]
+        direction TB
+
+        TF["Terraform (IaC)<br/>provisiona S3, Glue Job,<br/>Crawler e Data Catalog"]
+
+        subgraph SERVLESS["Processamento e Consulta Serverless"]
+            CRAWLER["AWS Glue Crawler &<br/>Data Catalog"]
+            GLUE_N["AWS Glue Job (Nuvem)<br/>(ETL distribuído em escala)"]
+            ATHENA["Amazon Athena<br/>(SQL Serverless)"]
+        end
+
+        subgraph S3["Amazon S3 (Arquitetura Medalhão + Quarentena)"]
+            RAW[("S3: raw/")]
+            SILVER[("S3: silver/<br/>(dados limpos)")]
+            QUARENTENA[("S3: quarentena/<br/>(registros rejeitados)")]
+            GOLD[("S3: gold/<br/>(agregações)")]
+        end
+
+        TF -.->|"cria"| CRAWLER
+        TF -.->|"cria"| GLUE_N
+        TF -.->|"cria infra"| S3
+
+        CRAWLER --> ATHENA
+        GLUE_N -->|"tratados"| SILVER
+        GLUE_N -->|"rejeitados"| QUARENTENA
+        GLUE_N -->|"agregados"| GOLD
+        RAW --> GLUE_N
+        GOLD --> CRAWLER
+    end
+
+    %% Entradas de dados nos ambientes
+    AMOSTRA -->|"titles.txt"| WC
+    AMOSTRA -->|"events.jsonl"| STREAM
+    AMOSTRA -->|"events.jsonl"| RDD
+    AMOSTRA -->|"features.parquet"| ML
+    AMOSTRA -->|"reviews.jsonl"| NLP
+    AMOSTRA -->|"products.json"| NOSQL
+    AMOSTRA -->|"events & products .parquet"| SQL
+    AMOSTRA -.->|"teste local"| GLUE_L
+
+    %% Dados em escala enviados para a camada Raw
+    ESCALA -->|"upload dataset"| RAW
+
+    %% O job local e o job da nuvem representam execuções distintas
+    GLUE_L -.->|"mesmas regras ETL, volume reduzido"| GLUE_N
