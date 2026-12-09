@@ -278,6 +278,16 @@ Os códigos dos estágios e do job ETL foram desenvolvidos por mim. **Não utili
 
 ---
 
+### 23. Modelo dimensional
+
+- **Ferramenta e modelo:** Claude Opus 5.5.
+- **Etapa da prova:** Parte C — Modelo dimensional (`modelo-dimensional.md` e `modelo-dimensional.sql`).
+- **Pergunta (literal):** Solicitação de um passo a passo para desenvolver o modelo dimensional e de revisão dos arquivos Markdown e SQL. Prompts originais não recuperados.
+- **Resumo da resposta:** O Claude apresentou um passo a passo para definir o processo de negócio, o grão, as dimensões, a tabela fato, as chaves e as medidas. Também apresentou um exemplo genérico de outro assunto, utilizando uma biblioteca, para demonstrar a estrutura de um modelo dimensional. Depois, revisou os arquivos `.md` e `.sql`, apontou duas linhas com três crases (marcação de bloco de código do Markdown) que causariam erro de sintaxe no SQL e identificou JOINs que não estavam sendo utilizados na consulta. Também testou a sintaxe do arquivo SQL em um banco SQLite.
+- **Aproveitei / descartei e por quê:** Aproveitei as explicações sobre a organização do modelo, a estrutura das tabelas, as chaves e as medidas, além das observações da revisão. O modelo dimensional, a definição do grão e o conteúdo do SQL foram elaborados por mim, com apoio das orientações e revisões do Claude. Mantive os JOINs apontados na revisão, pois não alteram o resultado da consulta.
+- **Como validei:** Conferi a sintaxe do SQL por meio do teste no SQLite e comparei os nomes das tabelas e colunas com os descritos no `modelo-dimensional.md`.
+- **Registro:** `docs/modelo-dimensional.md`, `docs/modelo-dimensional.sql` e histórico da conversa com Claude.
+
 ## Reflexão final
 
 A inteligência artificial me ajudou principalmente nas pesquisas, nas explicações dos conceitos e na identificação de problemas nos códigos e na documentação.
